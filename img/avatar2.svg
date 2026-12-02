@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2E2C"/><stop offset="1" stop-color="#2B2120"/>
+    </linearGradient>
+    <linearGradient id="hs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5A4A46" stop-opacity="0"/><stop offset=".5" stop-color="#5A4A46" stop-opacity=".55"/><stop offset="1" stop-color="#5A4A46" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D5BC"/><stop offset="1" stop-color="#EEC3A5"/>
+    </linearGradient>
+    <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9A7AE"/><stop offset="1" stop-color="#8F8D95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- hair back: long, straight -->
+  <path d="M108 190 C104 110 150 62 200 62 C250 62 296 110 292 190 L300 430 C300 446 288 452 272 452 L128 452 C112 452 100 446 100 430Z" fill="url(#h)"/>
+
+  <!-- blazer -->
+  <path d="M52 500 C58 432 96 398 150 386 L200 408 L250 386 C304 398 342 432 348 500Z" fill="url(#bl)"/>
+  <!-- turtleneck -->
+  <path d="M166 336 L234 336 L240 396 C226 412 174 412 160 396Z" fill="#8A8990"/>
+  <path d="M160 396 C174 412 226 412 240 396 L254 390 L226 500 L174 500 L146 390Z" fill="#94939A"/>
+  <!-- soft lapels -->
+  <path d="M146 390 L176 500 L130 500 L112 446Z" fill="#9C9AA2"/>
+  <path d="M254 390 L224 500 L270 500 L288 446Z" fill="#9C9AA2"/>
+
+  <!-- hair front strands over shoulders (straight) -->
+  <path d="M118 230 L112 420 C112 432 120 440 132 440 L146 440 L150 300 C146 270 134 250 118 230Z" fill="url(#h)"/>
+  <path d="M282 230 L288 420 C288 432 280 440 268 440 L254 440 L250 300 C254 270 266 250 282 230Z" fill="url(#h)"/>
+
+  <!-- neck -->
+  <path d="M178 296 L222 296 L226 340 C212 350 188 350 174 340Z" fill="#E9B89A"/>
+
+  <!-- face -->
+  <path d="M138 198 C138 140 168 116 200 116 C234 116 262 140 262 198 C262 256 236 304 200 306 C164 304 138 256 138 198Z" fill="url(#sk)"/>
+  <ellipse cx="138" cy="210" rx="9" ry="15" fill="#EEC3A5"/>
+  <ellipse cx="262" cy="210" rx="9" ry="15" fill="#EEC3A5"/>
+  <circle cx="139" cy="232" r="5.5" fill="none" stroke="#D8B26A" stroke-width="2.6"/>
+  <circle cx="261" cy="232" r="5.5" fill="none" stroke="#D8B26A" stroke-width="2.6"/>
+
+  <!-- blush -->
+  <ellipse cx="166" cy="240" rx="15" ry="8" fill="#F2A99A" opacity=".35"/>
+  <ellipse cx="234" cy="240" rx="15" ry="8" fill="#F2A99A" opacity=".35"/>
+
+  <!-- brows (soft) -->
+  <path d="M157 186 C166 180 180 180 188 185" stroke="#3A2E2C" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M212 185 C220 180 234 180 243 186" stroke="#3A2E2C" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- eyes: calm, almond -->
+  <ellipse cx="173" cy="208" rx="7" ry="8" fill="#4A3426"/>
+  <ellipse cx="227" cy="208" rx="7" ry="8" fill="#4A3426"/>
+  <circle cx="175.5" cy="205" r="2.2" fill="#fff"/>
+  <circle cx="229.5" cy="205" r="2.2" fill="#fff"/>
+  <path d="M161 204 C166 197 180 197 186 204" stroke="#2B2120" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M214 204 C220 197 234 197 239 204" stroke="#2B2120" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- nose -->
+  <path d="M200 222 C199 234 197 240 195 244 C198 247 203 247 206 245" stroke="#D9A084" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+  <!-- gentle smile, braces hinted -->
+  <path d="M176 262 C186 278 214 278 224 262 C214 266 186 266 176 262Z" fill="#C46A6A"/>
+  <path d="M179 263.5 C189 270 211 270 221 263.5 L219.5 268.5 C209 273 191 273 180.5 268.5Z" fill="#fff"/>
+  <line x1="182" y1="266.5" x2="218" y2="266.5" stroke="#B9C2CC" stroke-width="1.4"/>
+  <path d="M176 262 C186 278 214 278 224 262" stroke="#B0585A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+  <!-- hair top: sleek, centre part, soft curtain fringe -->
+  <path d="M136 196 C130 128 164 92 200 92 C236 92 270 128 264 196 C256 170 238 150 214 142 C208 136 203 128 200 118 C197 128 192 136 186 142 C162 150 144 170 136 196Z" fill="url(#h)"/>
+  <path d="M200 118 C194 140 176 154 158 172 C150 180 144 190 140 204 C152 182 172 166 196 152Z" fill="#30252" opacity="0"/>
+  <path d="M200 118 C192 142 168 156 148 180 C142 188 139 196 138 206 C150 184 174 168 198 156Z" fill="#2F2422"/>
+  <path d="M200 118 C208 142 232 156 252 180 C258 188 261 196 262 206 C250 184 226 168 202 156Z" fill="#2F2422"/>
+  <!-- sheen -->
+  <path d="M150 120 C170 100 230 100 250 120" stroke="url(#hs)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M120 260 L118 400" stroke="#5A4A46" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  <path d="M280 260 L282 400" stroke="#5A4A46" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+</svg>

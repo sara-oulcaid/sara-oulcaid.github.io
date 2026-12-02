@@ -69,6 +69,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #accueil .stage{position:relative;min-height:100vh;display:flex;flex-direction:column;
  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
 #accueil header{display:flex;justify-content:space-between;align-items:flex-start;padding:26px 36px;position:relative;z-index:5}
+#accueil .me{display:flex;align-items:center;gap:12px}
+#accueil .me img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 6px 16px -8px rgba(0,0,0,.35)}
 #accueil .id b{display:block;font-weight:700;font-size:15px}
 #accueil .id span{color:var(--muted);font-size:13px}
 #accueil .nav{display:flex;gap:28px;align-items:center;font-size:13px}
@@ -78,8 +80,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #accueil .center{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
 #accueil .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;pointer-events:none;
  font:800 clamp(54px,6.4vw,130px)/1 Syne;color:rgba(0,0,0,.065);letter-spacing:-.03em}
-#accueil .oval{position:relative;width:min(400px,70vw);aspect-ratio:760/850;align-self:flex-end}
-#accueil .oval img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#accueil .oval{position:relative;width:min(360px,62vw);aspect-ratio:400/500}
+#accueil .oval img{width:100%;height:100%}
 #accueil .badge{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font-size:12px;box-shadow:0 14px 30px -16px rgba(0,0,0,.3);white-space:nowrap}
 #accueil .badge b{display:block;font-size:14px}
 #accueil .b1{left:calc(50% - 330px);top:30%}
@@ -345,12 +347,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div id="accueil" class="part">
 <div class="stage">
  <header>
-  <div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Industrie × Business × Data</span></div>
+  <div class="me"><img src="img/sara_rond.png" alt="Photo de Sara Oulcaid" width="46" height="46"><div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Industrie × Business × Data</span></div></div>
   <nav class="nav"><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#cv">CV</a><a class="pill" href="#contact"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
  </header>
  <div class="center">
   <div class="ghost" aria-hidden="true"><span>Sara</span><span>Oulcaid</span></div>
-  <div class="oval"><img src="img/sara_photo.png" alt="Sara Oulcaid"></div>
+  <div class="oval"><img src="img/avatar2.svg" alt="Illustration de Sara Oulcaid"></div>
   <div class="badge b1"><b>Élève-ingénieure</b>Génie Industriel, ESITH</div>
   <div class="badge b2"><b>Business &amp; Data Management</b>Mon option de spécialisation</div>
   <div class="badge b3"><b>Casablanca, Maroc</b>Ouverte aux opportunités</div>

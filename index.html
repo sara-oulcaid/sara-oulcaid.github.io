@@ -105,83 +105,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #accueil .b1,#accueil .b2,#accueil .b3,#accueil .b4{display:none}
 #accueil footer{flex-direction:column;align-items:flex-start;padding:18px}
 #accueil .stats{gap:20px;flex-wrap:wrap}}
-/* formation */
-#s-formation{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--prep:#C9935A;--esith:#C8454F}
-#s-formation,#s-formation *{box-sizing:border-box;margin:0;padding:0}
-#s-formation{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
-#s-formation .w{max-width:1200px;margin:0 auto;padding:64px 32px}
-#s-formation h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
-#s-formation .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
-#s-formation svg{display:block;width:100%;height:auto}
-#s-formation .cols{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:-6px}
-#s-formation .when{font-size:13px;font-weight:700;letter-spacing:.02em}
-#s-formation .cols h3{font:700 22px/1.25 IS;margin:4px 0 4px}
-#s-formation .where{color:var(--muted);font-size:14px;margin-bottom:12px}
-#s-formation .cols p{color:#4a4340;max-width:480px}
-#s-formation .cols p+p{margin-top:10px}
-#s-formation .cols b{font-weight:500;color:var(--ink)}
-#s-formation .track{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-#s-formation .track span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
-#s-formation .tipe{margin-top:18px;padding:2px 0 2px 16px;border-left:2px solid var(--prep)}
-#s-formation .tipe .tl{font-size:12px;font-weight:700;color:var(--prep);letter-spacing:.02em}
-#s-formation .tipe h4{font:700 17px/1.3 IS;margin:2px 0 4px}
-#s-formation .tipe p{font-size:14px}
-#s-formation .tipe-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:var(--prep);text-decoration:none;border-bottom:1.5px solid currentColor}
-#s-formation .prog{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:500;color:var(--esith);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
-#s-formation .prog:after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17L17 7M9 7h8v8' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17L17 7M9 7h8v8' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
-@media (max-width:760px){#s-formation .w{padding:40px 16px}
-#s-formation .cols{grid-template-columns:1fr;gap:34px;margin-top:10px}}
-/* competences */
-#s-competences{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0;--data:#8B7BC4;--tool:#C9935A}
-#s-competences,#s-competences *{box-sizing:border-box;margin:0;padding:0}
-#s-competences{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
-#s-competences .w{max-width:1200px;margin:0 auto;padding:64px 32px}
-#s-competences h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
-#s-competences .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
-#s-competences .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}
-#s-competences .sk{text-align:center}
-#s-competences .sk svg{width:150px;height:130px;display:block;margin:0 auto 10px}
-#s-competences .sk h3{font:700 19px/1.25 IS}
-#s-competences .sk .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
-#s-competences .sk ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
-#s-competences .sk li{color:#4a4340}
-#s-competences .lang{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:50px;flex-wrap:wrap;font-size:15px}
-#s-competences .lang b{font-weight:700}
-#s-competences .lang span{display:flex;align-items:center;gap:8px;color:#4a4340}
-#s-competences .lang i{width:8px;height:8px;border-radius:50%;background:#C9C2B8}
-#s-competences .tg{margin-bottom:10px;font-size:14.5px;color:#4a4340}
-#s-competences .tg p{font-size:12px;font-weight:700;letter-spacing:.02em}
-@media (max-width:900px){#s-competences .grid{grid-template-columns:1fr 1fr;gap:40px 20px}}
-@media (max-width:520px){#s-competences .w{padding:40px 16px}
-#s-competences .grid{grid-template-columns:1fr 1fr;gap:34px 14px}
-#s-competences .sk svg{width:110px;height:96px}
-#s-competences .sk h3{font-size:16px}
-#s-competences .sk ul{font-size:13.5px}}
-/* stages */
-#s-stages{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0;--warm:#C9935A}
-#s-stages,#s-stages *{box-sizing:border-box;margin:0;padding:0}
-#s-stages{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
-#s-stages .w{max-width:1200px;margin:0 auto;padding:64px 32px}
-#s-stages h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
-#s-stages .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
-#s-stages .st{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:60px}
-#s-stages .st.rev .art{order:2}
-#s-stages .art svg{width:100%;max-width:460px;display:block;margin:0 auto}
-#s-stages .when{font-size:13px;font-weight:700;letter-spacing:.02em}
-#s-stages .st h3{font:700 25px/1.2 IS;margin:4px 0 2px}
-#s-stages .org{color:var(--muted);font-size:14.5px;margin:10px 0 18px;display:flex;align-items:center;gap:12px}
-#s-stages .org img{height:34px;width:auto;display:block}
-#s-stages .steps{list-style:none;display:grid;gap:12px}
-#s-stages .steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:#4a4340}
-#s-stages .steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px IS;font-style:normal;color:#fff}
-#s-stages .steps b{color:var(--ink);font-weight:700}
-@media (max-width:860px){#s-stages .w{padding:40px 16px}
-#s-stages .st{grid-template-columns:1fr;gap:18px;margin-top:44px}
-#s-stages .st.rev .art{order:0}
-#s-stages .art svg{max-width:340px}}
 /* projets */
 #s-projets{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0}
 #s-projets,#s-projets *{box-sizing:border-box;margin:0;padding:0}
@@ -218,6 +141,83 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media (max-width:900px){#s-projets .grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){#s-projets .w{padding:40px 16px}
 #s-projets .grid{grid-template-columns:1fr}}
+/* stages */
+#s-stages{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0;--warm:#C9935A}
+#s-stages,#s-stages *{box-sizing:border-box;margin:0;padding:0}
+#s-stages{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#s-stages .w{max-width:1200px;margin:0 auto;padding:64px 32px}
+#s-stages h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
+#s-stages .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
+#s-stages .st{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:60px}
+#s-stages .st.rev .art{order:2}
+#s-stages .art svg{width:100%;max-width:460px;display:block;margin:0 auto}
+#s-stages .when{font-size:13px;font-weight:700;letter-spacing:.02em}
+#s-stages .st h3{font:700 25px/1.2 IS;margin:4px 0 2px}
+#s-stages .org{color:var(--muted);font-size:14.5px;margin:10px 0 18px;display:flex;align-items:center;gap:12px}
+#s-stages .org img{height:34px;width:auto;display:block}
+#s-stages .steps{list-style:none;display:grid;gap:12px}
+#s-stages .steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:#4a4340}
+#s-stages .steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px IS;font-style:normal;color:#fff}
+#s-stages .steps b{color:var(--ink);font-weight:700}
+@media (max-width:860px){#s-stages .w{padding:40px 16px}
+#s-stages .st{grid-template-columns:1fr;gap:18px;margin-top:44px}
+#s-stages .st.rev .art{order:0}
+#s-stages .art svg{max-width:340px}}
+/* competences */
+#s-competences{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0;--data:#8B7BC4;--tool:#C9935A}
+#s-competences,#s-competences *{box-sizing:border-box;margin:0;padding:0}
+#s-competences{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#s-competences .w{max-width:1200px;margin:0 auto;padding:64px 32px}
+#s-competences h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
+#s-competences .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
+#s-competences .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:46px}
+#s-competences .sk{text-align:center}
+#s-competences .sk svg{width:150px;height:130px;display:block;margin:0 auto 10px}
+#s-competences .sk h3{font:700 19px/1.25 IS}
+#s-competences .sk .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+#s-competences .sk ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+#s-competences .sk li{color:#4a4340}
+#s-competences .lang{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:50px;flex-wrap:wrap;font-size:15px}
+#s-competences .lang b{font-weight:700}
+#s-competences .lang span{display:flex;align-items:center;gap:8px;color:#4a4340}
+#s-competences .lang i{width:8px;height:8px;border-radius:50%;background:#C9C2B8}
+#s-competences .tg{margin-bottom:10px;font-size:14.5px;color:#4a4340}
+#s-competences .tg p{font-size:12px;font-weight:700;letter-spacing:.02em}
+@media (max-width:900px){#s-competences .grid{grid-template-columns:1fr 1fr;gap:40px 20px}}
+@media (max-width:520px){#s-competences .w{padding:40px 16px}
+#s-competences .grid{grid-template-columns:1fr 1fr;gap:34px 14px}
+#s-competences .sk svg{width:110px;height:96px}
+#s-competences .sk h3{font-size:16px}
+#s-competences .sk ul{font-size:13.5px}}
+/* formation */
+#s-formation{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--prep:#C9935A;--esith:#C8454F}
+#s-formation,#s-formation *{box-sizing:border-box;margin:0;padding:0}
+#s-formation{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 IS,system-ui,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#s-formation .w{max-width:1200px;margin:0 auto;padding:64px 32px}
+#s-formation h2{font:700 clamp(30px,4vw,46px)/1.1 IS;letter-spacing:-.02em;text-align:center}
+#s-formation .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
+#s-formation svg{display:block;width:100%;height:auto}
+#s-formation .cols{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:-6px}
+#s-formation .when{font-size:13px;font-weight:700;letter-spacing:.02em}
+#s-formation .cols h3{font:700 22px/1.25 IS;margin:4px 0 4px}
+#s-formation .where{color:var(--muted);font-size:14px;margin-bottom:12px}
+#s-formation .cols p{color:#4a4340;max-width:480px}
+#s-formation .cols p+p{margin-top:10px}
+#s-formation .cols b{font-weight:500;color:var(--ink)}
+#s-formation .track{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#s-formation .track span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
+#s-formation .tipe{margin-top:18px;padding:2px 0 2px 16px;border-left:2px solid var(--prep)}
+#s-formation .tipe .tl{font-size:12px;font-weight:700;color:var(--prep);letter-spacing:.02em}
+#s-formation .tipe h4{font:700 17px/1.3 IS;margin:2px 0 4px}
+#s-formation .tipe p{font-size:14px}
+#s-formation .tipe-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:var(--prep);text-decoration:none;border-bottom:1.5px solid currentColor}
+#s-formation .prog{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:500;color:var(--esith);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+#s-formation .prog:after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17L17 7M9 7h8v8' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17L17 7M9 7h8v8' stroke='black' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:760px){#s-formation .w{padding:40px 16px}
+#s-formation .cols{grid-template-columns:1fr;gap:34px;margin-top:10px}}
 /* engagements */
 #s-engagements{--bg:#EEEEEC;--ink:#2B2523;--muted:#7A736F;--grid:rgba(0,0,0,.045);--ind:#4E9A7A;--biz:#6E8FD0;--warm:#C9935A}
 #s-engagements,#s-engagements *{box-sizing:border-box;margin:0;padding:0}
@@ -281,8 +281,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #accueil .ghost span{animation:mv-in-l 1s cubic-bezier(.2,.7,.2,1) both}
  #accueil .ghost span:last-child{animation-name:mv-in-r}
  #accueil .oval{animation:mv-rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
- #accueil .oval img{animation:mv-breathe 6s 1.2s ease-in-out infinite;transform-origin:50% 100%}
- #accueil .badge{animation:mv-pop .6s cubic-bezier(.3,1.4,.5,1) both,mv-float 5s ease-in-out infinite;transition:box-shadow .25s,scale .25s}
+ #accueil .badge{animation:mv-pop .6s cubic-bezier(.3,1.4,.5,1) both,mv-float 7s ease-in-out infinite;transition:box-shadow .25s,scale .25s}
  #accueil .b4{animation-delay:.55s,1.2s}#accueil .b1{animation-delay:.7s,2.1s}#accueil .b2{animation-delay:.85s,.6s}#accueil .b3{animation-delay:1s,1.6s}
  #accueil .badge:hover{scale:1.05;box-shadow:0 20px 34px -16px rgba(0,0,0,.35)}
  #accueil .pill i{animation:mv-pulse 2.2s ease-out infinite}
@@ -290,11 +289,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #accueil .ghost,#accueil .oval,#accueil .badge{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 
  /* apparition au défilement (le contenu reste visible si le script ne tourne pas) */
- .mv-on .rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1)}
+ .mv-on .rv{opacity:0;translate:0 14px;transition:opacity .45s ease-out,translate .45s ease-out}
  .mv-on .rv.in{opacity:1;translate:0 0}
 
  /* projets : la capture se redresse au survol */
- #s-projets .p{transition:translate .3s cubic-bezier(.2,.7,.2,1),opacity .7s}
+ #s-projets .p{transition:translate .3s cubic-bezier(.2,.7,.2,1),opacity .45s}
  #s-projets .p:hover{translate:0 -6px}
  #s-projets .snap{transition:rotate .35s,scale .35s,box-shadow .35s}
  #s-projets .p:hover .snap{rotate:-3deg;scale:1.06}
@@ -320,7 +319,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #s-stages .steps li:hover{translate:4px 0}
 
  /* CV : la feuille se redresse */
- #cv .cv-paper{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1)}
+ #cv .cv-paper{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,opacity .45s,translate .45s ease-out}
  #cv .cv-paper:hover{transform:rotate(0) translateY(-6px);box-shadow:0 40px 70px -30px rgba(43,37,35,.45)}
  #cv .cv-btn,#s-contact button{transition:translate .2s,box-shadow .2s}
  #cv .cv-btn:hover,#s-contact button:hover{translate:0 -2px;box-shadow:0 10px 20px -10px rgba(43,37,35,.6)}
@@ -333,7 +332,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes mv-in-r{from{opacity:0;translate:60px 0}}
 @keyframes mv-rise{from{opacity:0;translate:0 40px}}
 @keyframes mv-pop{from{opacity:0;scale:.7}}
-@keyframes mv-float{50%{translate:0 -7px}}
+@keyframes mv-float{50%{translate:0 -4px}}
 @keyframes mv-breathe{50%{scale:1.015}}
 @keyframes mv-pulse{0%{box-shadow:0 0 0 0 rgba(46,139,87,.45)}100%{box-shadow:0 0 0 9px rgba(46,139,87,0)}}
 @keyframes mv-nudge{50%{translate:0 4px}}
@@ -346,14 +345,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sara Oulcaid","jobTitle":"Élève-ingénieure en Génie Industriel, option Business & Data Management","alumniOf":{"@type":"CollegeOrUniversity","name":"ESITH Casablanca"},"address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"url":"https://sara-oulcaid.vercel.app/","image":"https://sara-oulcaid.vercel.app/img/sara_rond.png","sameAs":["https://www.linkedin.com/in/sara-oulcaid","https://github.com/sara-oulcaid"]}</script>
 </head>
 <body>
-<a class="skip" href="#formation">Aller au contenu</a>
+<a class="skip" href="#projets">Aller au contenu</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="topbar" id="topbar" aria-label="Navigation">
  <a href="#accueil" class="brand"><img src="img/sara_rond.png" alt="" width="30" height="30"><b>Sara Oulcaid</b></a>
  <nav>
-  <a class="opt" href="#formation">Formation</a>
-  <a class="opt" href="#stages">Stages</a>
   <a href="#projets">Projets</a>
+  <a class="opt" href="#stages">Stages</a>
+  <a class="opt" href="#competences">Compétences</a>
+  <a class="opt" href="#formation">Formation</a>
   <a href="#cv">CV</a>
   <a href="#contact">Contact</a>
  </nav>
@@ -362,7 +362,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="stage">
  <header>
   <div class="me"><img src="img/sara_rond.png" alt="Photo de Sara Oulcaid" width="80" height="80"><div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Industrie × Business × Data</span></div></div>
-  <nav class="nav"><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#cv">CV</a><a class="pill" href="#contact"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
+  <nav class="nav"><a href="#projets">Projets</a><a href="#stages">Stages</a><a href="#cv">CV</a><a class="pill" href="#contact"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
  </header>
  <div class="center">
   <div class="ghost" aria-hidden="true"><span>Sara</span><span>Oulcaid</span></div>
@@ -381,242 +381,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
  </footer>
 </div>
-</div>
-<div id="s-formation" class="part">
-<section class="w" id="formation">
- <h2>Formation</h2>
- <p class="intro">Deux années de classes préparatoires, puis une école d'ingénieurs : la rigueur scientifique d'abord, l'entreprise ensuite.</p>
-
- <svg viewBox="0 0 1200 380" role="img" aria-label="Chemin du lycée Errazi à l'ESITH">
-  <defs>
-   <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#F0E3D0"/></linearGradient>
-   <linearGradient id="roofP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A56C"/><stop offset="1" stop-color="#C9935A"/></linearGradient>
-   <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D65A63"/><stop offset="1" stop-color="#C8454F"/></linearGradient>
-   <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEEC"/></linearGradient>
-   <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EAF6"/><stop offset="1" stop-color="#C9D6EE"/></linearGradient>
-   <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D3BC"/><stop offset="1" stop-color="#7DB89A"/></linearGradient>
-  </defs>
-
-  <!-- LYCÉE / CPGE -->
-  <g transform="translate(170 60)">
-   <ellipse cx="150" cy="232" rx="185" ry="15" fill="#000" opacity=".06"/>
-   <path d="M20 96 L150 30 L280 96Z" fill="url(#roofP)"/>
-   <rect x="30" y="94" width="240" height="134" rx="12" fill="url(#stone)"/>
-   <circle cx="150" cy="70" r="16" fill="#FBF5EC"/><path d="M150 61 L150 70 L157 74" stroke="#C9935A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-   <g fill="#E9D6BC"><rect x="44" y="102" width="10" height="126" rx="3"/><rect x="246" y="102" width="10" height="126" rx="3"/></g>
-   <g fill="url(#win)"><rect x="70" y="118" width="40" height="38" rx="8"/><rect x="190" y="118" width="40" height="38" rx="8"/><rect x="70" y="172" width="40" height="38" rx="8"/><rect x="190" y="172" width="40" height="38" rx="8"/></g>
-   <path d="M128 228 L128 176 Q150 152 172 176 L172 228Z" fill="#C9935A"/>
-   <!-- books -->
-   <g transform="translate(-40 190)"><rect x="0" y="22" width="46" height="14" rx="3" fill="#BFD0F0"/><rect x="4" y="10" width="40" height="13" rx="3" fill="#F2C7B5"/><rect x="2" y="0" width="42" height="11" rx="3" fill="#C9E3D6"/></g>
-   <rect x="300" y="176" width="8" height="52" rx="4" fill="#C8A98A"/><circle cx="304" cy="166" r="24" fill="url(#leaf)"/>
-  </g>
-
-  <!-- ESITH -->
-  <g transform="translate(730 30)">
-   <ellipse cx="170" cy="262" rx="200" ry="15" fill="#000" opacity=".06"/>
-   <rect x="110" y="40" width="200" height="218" rx="12" fill="url(#white)"/>
-   <g fill="url(#win)">
-    <rect x="128" y="62" width="34" height="30" rx="6"/><rect x="176" y="62" width="34" height="30" rx="6"/><rect x="224" y="62" width="34" height="30" rx="6"/><rect x="272" y="62" width="26" height="30" rx="6"/>
-    <rect x="128" y="108" width="34" height="30" rx="6"/><rect x="176" y="108" width="34" height="30" rx="6"/><rect x="224" y="108" width="34" height="30" rx="6"/><rect x="272" y="108" width="26" height="30" rx="6"/>
-    <rect x="128" y="154" width="34" height="30" rx="6"/><rect x="176" y="154" width="34" height="30" rx="6"/><rect x="224" y="154" width="34" height="30" rx="6"/><rect x="272" y="154" width="26" height="30" rx="6"/>
-   </g>
-   <!-- red rounded tower -->
-   <path d="M20 90 Q20 60 60 56 L120 56 L120 258 L20 258Z" fill="url(#red)"/>
-   <g fill="#F7D9DB" opacity=".9"><rect x="40" y="86" width="22" height="26" rx="5"/><rect x="78" y="86" width="22" height="26" rx="5"/><rect x="40" y="132" width="22" height="26" rx="5"/><rect x="78" y="132" width="22" height="26" rx="5"/><rect x="40" y="178" width="22" height="26" rx="5"/><rect x="78" y="178" width="22" height="26" rx="5"/></g>
-   <!-- red frame accent -->
-   <rect x="250" y="40" width="60" height="218" rx="10" fill="none" stroke="#C8454F" stroke-width="8"/>
-   <rect x="168" y="204" width="60" height="54" rx="10" fill="#C8454F"/>
-   <rect x="150" y="14" width="120" height="34" rx="10" fill="#fff"/>
-   <text x="210" y="37" text-anchor="middle" font-family="IS" font-weight="700" font-size="17" fill="#2B2523">esith</text>
-   <ellipse cx="-4" cy="246" rx="26" ry="17" fill="url(#leaf)"/><ellipse cx="338" cy="248" rx="22" ry="15" fill="url(#leaf)"/>
-  </g>
-
-  <!-- path -->
-  <path d="M470 284 C560 330 640 330 700 300 C740 280 790 286 800 290" fill="none" stroke="#C9C2B8" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
-  <image href="img/avatar2.svg" x="600" y="236" width="64" height="80"/>
-  <text x="632" y="348" text-anchor="middle" font-family="IS" font-weight="700" font-size="13" fill="#7A736F">2021 → 2027</text>
- </svg>
-
- <div class="cols">
-  <div>
-   <p class="when" style="color:var(--prep)">2021 – 2023</p>
-   <h3>Classes préparatoires, filière PSI</h3>
-   <p class="where">Lycée Technique Errazi, El Jadida</p>
-   <p>Deux années intensives après le bac pour préparer les concours des écoles d'ingénieurs. La filière <b>PSI (Physique et Sciences de l'Ingénieur)</b> mêle mathématiques, physique et sciences de l'ingénieur : mécanique, électricité, automatique.</p>
-   <p>Ce que j'en garde : la rigueur, la résistance à la charge de travail, et le réflexe de modéliser un problème avant de le résoudre.</p>
-   <p>La prépa se termine par le <b>TIPE</b> (Travail d'Initiative Personnelle Encadré) : un projet de recherche personnel, présenté à l'oral des concours.</p>
-   <div class="tipe"><p class="tl">Mon TIPE</p><h4>Un lanceur de balles pour l'entraînement des footballeurs</h4>
-    <p>Comment envoyer des ballons à un joueur dans une direction et à une vitesse contrôlées ? J'ai conçu le mécanisme (3 degrés de liberté), dimensionné les moteurs (95 W pour lancer à 140 km/h), choisi les capteurs pilotés par Arduino, puis réglé la vitesse des moteurs avec un correcteur PI modélisé sous MATLAB.</p>
-    <a class="tipe-link" href="docs/TIPE_Sara_Oulcaid_lanceur_de_balles.pdf" target="_blank" rel="noopener">Voir la présentation du TIPE</a></div>
-  </div>
-  <div>
-   <p class="when" style="color:var(--esith)">2024 – 2027</p>
-   <h3>Cycle ingénieur, Génie Industriel</h3>
-   <p class="where">ESITH, École Supérieure des Industries du Textile et de l'Habillement, Casablanca</p>
-   <p>Une école d'ingénieurs d'État dont le cycle ingénieur en Génie Industriel est <b>accrédité par la CTI</b> (Commission des Titres d'Ingénieur, France) et porte le <b>label européen EUR-ACE</b> depuis 2023. Le <b>Génie Industriel</b> apprend à organiser la production, la logistique et la performance d'une entreprise.</p>
-   <p>Mon option, <b>Business &amp; Data Management</b>, ajoute le côté client et décision : études de marché, marketing, CRM, analyse de données et business intelligence. C'est ce double regard, industrie et business, qui guide mes projets.</p>
-   <a class="prog" href="docs/Programme_ESITH_GI_BDM.pdf" target="_blank" rel="noopener">Voir le programme de la formation</a>
-  </div>
- </div>
-</section>
-</div>
-<div id="s-competences" class="part">
-<section class="w" id="competences">
- <h2>Compétences</h2>
- <p class="intro">Ce que j'ai appris à l'ESITH et mis en pratique en stage et en projet.</p>
-
- <div class="grid">
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D2BE"/><stop offset="1" stop-color="#7DB89A"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <path d="M75 30 l8 2 3 9 9 4 8-4 6 6-4 8 4 9 9 3 2 8-2 8-9 3-4 9 4 8-6 6-8-4-9 4-3 9-8 2-8-2-3-9-9-4-8 4-6-6 4-8-4-9-9-3-2-8 2-8 9-3 4-9-4-8 6-6 8 4 9-4 3-9z" fill="url(#g1)" transform="translate(0 -4) scale(1)"/>
-    <circle cx="75" cy="68" r="17" fill="#EEF6F1"/>
-    <rect x="98" y="88" width="30" height="24" rx="5" fill="#E8C9A0"/><rect x="102" y="72" width="22" height="18" rx="4" fill="#F0D7B4"/>
-   </svg>
-   <h3>Industrie &amp; performance</h3><p class="sub">Génie Industriel</p>
-   <ul><li>Lean et amélioration continue</li><li>Gestion de production</li><li>Maintenance</li><li>Logistique et supply chain</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4E2"/><stop offset="1" stop-color="#6E8FD0"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="34" y="46" width="56" height="66" rx="10" fill="url(#g2)"/>
-    <path d="M48 48 Q62 22 76 48" stroke="#5576B8" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <rect x="78" y="60" width="44" height="52" rx="10" fill="#F2C7B5"/>
-    <path d="M90 62 Q100 44 110 62" stroke="#E2A891" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="62" cy="78" r="9" fill="#fff" opacity=".9"/><path d="M50 100 Q62 88 74 100" fill="#fff" opacity=".9"/>
-   </svg>
-   <h3>Business &amp; marketing</h3><p class="sub">Comprendre le client</p>
-   <ul><li>Études de marché et consommateur</li><li>Marketing stratégique et opérationnel</li><li>Commerce international</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9ADE0"/><stop offset="1" stop-color="#8B7BC4"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="26" y="26" width="98" height="78" rx="14" fill="#fff"/>
-    <rect x="40" y="70" width="12" height="22" rx="3" fill="url(#g3)"/><rect x="58" y="56" width="12" height="36" rx="3" fill="url(#g3)"/><rect x="76" y="44" width="12" height="48" rx="3" fill="url(#g3)" opacity=".75"/>
-    <circle cx="106" cy="58" r="12" fill="#E7E2F5"/><path d="M106 58 L106 46 A12 12 0 0 1 117 62Z" fill="#8B7BC4"/>
-    <path d="M40 40 L60 48 L78 36 L96 42" stroke="#B9ADE0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-   </svg>
-   <h3>Data &amp; digital</h3><p class="sub">Faire parler les chiffres</p>
-   <ul><li>Analyse statistique</li><li>Machine learning</li><li>Business intelligence</li><li>CRM et ERP</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BC8E"/><stop offset="1" stop-color="#C9935A"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="30" y="34" width="90" height="60" rx="10" fill="#3A2E2C"/>
-    <rect x="36" y="40" width="78" height="48" rx="6" fill="#F7F4EF"/>
-    <path d="M48 52 l8 6 -8 6 M62 66 h14" stroke="#C9935A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M22 98 L128 98 L120 108 L30 108Z" fill="url(#g4)"/>
-   </svg>
-   <h3>Outils</h3><p class="sub">Au quotidien</p>
-   <ul><li>Power BI, Power Query, Excel</li><li>SQL, Python, RStudio</li><li>SPSS, Minitab, KNIME</li><li>CATIA, Odoo</li><li>n8n, Power Automate</li></ul>
-  </div>
- </div>
-
- <div class="lang"><b>Langues</b><span><i></i>Arabe</span><span><i></i>Français</span><span><i></i>Anglais</span></div>
-</section>
-</div>
-<div id="s-stages" class="part">
-<section class="w" id="stages">
- <h2>Stages</h2>
- <p class="intro">Deux stages, deux terrains : l'atelier d'une fonderie, puis le reporting d'un grand opérateur de services.</p>
-
- <div class="st">
-  <div class="art">
-   <svg viewBox="0 0 460 330" aria-hidden="true">
-    <defs>
-     <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#EFE3D2"/></linearGradient>
-     <linearGradient id="fork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1C97A"/><stop offset="1" stop-color="#E0AE52"/></linearGradient>
-    </defs>
-    <ellipse cx="230" cy="300" rx="210" ry="14" fill="#000" opacity=".06"/>
-    <!-- hangar -->
-    <path d="M30 120 Q230 40 430 120 L430 296 L30 296Z" fill="url(#fw)"/>
-    <path d="M30 120 Q230 40 430 120" fill="none" stroke="#D8C7AE" stroke-width="6"/>
-    <rect x="300" y="170" width="110" height="126" rx="8" fill="#E3D3BC"/>
-    <g stroke="#D2BFA4" stroke-width="2"><line x1="300" y1="200" x2="410" y2="200"/><line x1="300" y1="230" x2="410" y2="230"/><line x1="300" y1="260" x2="410" y2="260"/></g>
-    <!-- floor marking -->
-    <path d="M40 286 L290 286" stroke="#F1C97A" stroke-width="5" stroke-dasharray="16 10"/>
-    <!-- racks with coded pallets -->
-    <g transform="translate(56 150)">
-     <rect x="0" y="0" width="8" height="130" fill="#B9A58A"/><rect x="120" y="0" width="8" height="130" fill="#B9A58A"/>
-     <rect x="0" y="62" width="128" height="6" fill="#B9A58A"/><rect x="0" y="124" width="128" height="6" fill="#B9A58A"/>
-     <rect x="14" y="30" width="44" height="32" rx="4" fill="#9FC3D9"/><rect x="66" y="30" width="44" height="32" rx="4" fill="#A9D2BE"/>
-     <rect x="14" y="92" width="44" height="32" rx="4" fill="#E8C9A0"/><rect x="66" y="92" width="44" height="32" rx="4" fill="#9FC3D9"/>
-     <g font-family="IS" font-weight="700" font-size="11" fill="#fff"><text x="36" y="51" text-anchor="middle">A1</text><text x="88" y="51" text-anchor="middle">A2</text><text x="36" y="113" text-anchor="middle">B1</text><text x="88" y="113" text-anchor="middle">B2</text></g>
-    </g>
-    <!-- forklift -->
-    <g class="mv-fork"><g transform="translate(206 214)">
-     <rect x="0" y="22" width="62" height="40" rx="10" fill="url(#fork)"/>
-     <path d="M14 22 L18 0 L48 0 L52 22" fill="none" stroke="#5A4A46" stroke-width="4" stroke-linejoin="round"/>
-     <rect x="62" y="-8" width="6" height="72" fill="#5A4A46"/>
-     <rect x="66" y="56" width="30" height="5" rx="2" fill="#5A4A46"/>
-     <rect x="70" y="30" width="28" height="26" rx="4" fill="#C9935A"/>
-     <circle cx="14" cy="66" r="10" fill="#3A2E2C"/><circle cx="50" cy="66" r="10" fill="#3A2E2C"/>
-    </g></g>
-    <!-- avatar -->
-    <image href="img/avatar2.svg" x="352" y="210" width="72" height="90"/>
-   </svg>
-  </div>
-  <div>
-   <p class="when" style="color:var(--warm)">Juillet 2025 · Casablanca</p>
-   <h3>Optimisation des flux d'expédition</h3>
-   <p class="org"><img loading="lazy" decoding="async" src="img/logo_mafoder.png" alt="MAFODER Fonderie" style="height:34px"></p>
-   <ul class="steps">
-    <li><i style="background:var(--warm)">1</i><span><b>Diagnostic terrain :</b> analyse des flux d'une zone d'expédition qui bloquait 19 % de la production du semestre.</span></li>
-    <li><i style="background:var(--warm)">2</i><span><b>Réaménagement Lean :</b> nouveau plan d'implantation, circulation des chariots, stockage codifié, marquage au sol.</span></li>
-    <li><i style="background:var(--warm)">3</i><span><b>Gains attendus :</b> plus de palettes stockées, temps de recherche et de chargement réduits, sécurité renforcée.</span></li>
-   </ul>
-  </div>
- </div>
-
- <div class="st rev">
-  <div class="art">
-   <svg viewBox="0 0 460 330" aria-hidden="true">
-    <defs>
-     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5FA"/></linearGradient>
-    </defs>
-    <ellipse cx="230" cy="302" rx="200" ry="13" fill="#000" opacity=".06"/>
-    <!-- desk -->
-    <rect x="40" y="244" width="380" height="14" rx="6" fill="#D9B98C"/>
-    <rect x="70" y="258" width="10" height="44" fill="#C9A77A"/><rect x="380" y="258" width="10" height="44" fill="#C9A77A"/>
-    <!-- monitor -->
-    <rect x="96" y="40" width="268" height="176" rx="14" fill="#3A2E2C"/>
-    <rect x="106" y="50" width="248" height="156" rx="8" fill="url(#scr)"/>
-    <rect x="218" y="216" width="24" height="22" fill="#3A2E2C"/><rect x="190" y="236" width="80" height="8" rx="4" fill="#3A2E2C"/>
-    <!-- dashboard -->
-    <rect x="116" y="60" width="228" height="14" rx="4" fill="#F2C94C" opacity=".9"/>
-    <g fill="#fff" stroke="#E3E7F0"><rect x="116" y="82" width="52" height="30" rx="5"/><rect x="174" y="82" width="52" height="30" rx="5"/><rect x="232" y="82" width="52" height="30" rx="5"/><rect x="290" y="82" width="54" height="30" rx="5"/></g>
-    <g fill="#6E8FD0"><rect x="122" y="96" width="30" height="6" rx="3"/><rect x="180" y="96" width="24" height="6" rx="3"/><rect x="238" y="96" width="34" height="6" rx="3"/><rect x="296" y="96" width="28" height="6" rx="3"/></g>
-    <rect x="116" y="120" width="140" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
-    <path class="mv-line" pathLength="1" d="M126 184 L150 160 L172 170 L196 140 L220 150 L246 130" stroke="#6E8FD0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="262" y="120" width="82" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
-    <g fill="#F2C94C"><rect x="274" y="170" width="12" height="20" rx="2"/><rect x="292" y="152" width="12" height="38" rx="2"/><rect x="310" y="140" width="12" height="50" rx="2"/></g>
-    <!-- excel/sap sources -->
-    <g transform="translate(40 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-    <g transform="translate(378 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-    <path d="M86 196 Q100 196 104 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <path d="M376 196 Q362 196 358 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <image href="img/avatar2.svg" x="10" y="226" width="60" height="75"/>
-   </svg>
-  </div>
-  <div>
-   <p class="when" style="color:var(--biz)">Août 2026 · Casablanca</p>
-   <h3>Digitalisation du reporting de performance</h3>
-   <p class="org"><img loading="lazy" decoding="async" src="img/logo_srm.png" alt="Logo SRM Casablanca-Settat" style="height:40px">SRM Casablanca-Settat, Société Régionale Multiservices</p>
-   <ul class="steps">
-    <li><i style="background:var(--biz)">1</i><span><b>Analyse et besoins :</b> étude du reporting de 10 entités et de 13 fichiers Excel ; référentiel de 172 lignes codifié en 215 indicateurs.</span></li>
-    <li><i style="background:var(--biz)">2</i><span><b>Conception de l'outil :</b> tableau de bord Power BI de 8 pages (Power Query, modèle en étoile, DAX) ; 25 anomalies des sources détectées et traitées.</span></li>
-    <li><i style="background:var(--biz)">3</i><span><b>Automatisation :</b> 99 indicateurs sur 215 produits automatiquement, actualisés en un clic ; hébergement des sources sur SharePoint proposé.</span></li>
-   </ul>
-  </div>
- </div>
-</section>
 </div>
 <div id="s-projets" class="part">
 <section class="w" id="projets">
@@ -752,6 +516,242 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  </div>
 </section>
 
+</div>
+<div id="s-stages" class="part">
+<section class="w" id="stages">
+ <h2>Stages</h2>
+ <p class="intro">Deux stages, deux terrains : l'atelier d'une fonderie, puis le reporting d'un grand opérateur de services.</p>
+
+ <div class="st">
+  <div class="art">
+   <svg viewBox="0 0 460 330" aria-hidden="true">
+    <defs>
+     <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#EFE3D2"/></linearGradient>
+     <linearGradient id="fork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1C97A"/><stop offset="1" stop-color="#E0AE52"/></linearGradient>
+    </defs>
+    <ellipse cx="230" cy="300" rx="210" ry="14" fill="#000" opacity=".06"/>
+    <!-- hangar -->
+    <path d="M30 120 Q230 40 430 120 L430 296 L30 296Z" fill="url(#fw)"/>
+    <path d="M30 120 Q230 40 430 120" fill="none" stroke="#D8C7AE" stroke-width="6"/>
+    <rect x="300" y="170" width="110" height="126" rx="8" fill="#E3D3BC"/>
+    <g stroke="#D2BFA4" stroke-width="2"><line x1="300" y1="200" x2="410" y2="200"/><line x1="300" y1="230" x2="410" y2="230"/><line x1="300" y1="260" x2="410" y2="260"/></g>
+    <!-- floor marking -->
+    <path d="M40 286 L290 286" stroke="#F1C97A" stroke-width="5" stroke-dasharray="16 10"/>
+    <!-- racks with coded pallets -->
+    <g transform="translate(56 150)">
+     <rect x="0" y="0" width="8" height="130" fill="#B9A58A"/><rect x="120" y="0" width="8" height="130" fill="#B9A58A"/>
+     <rect x="0" y="62" width="128" height="6" fill="#B9A58A"/><rect x="0" y="124" width="128" height="6" fill="#B9A58A"/>
+     <rect x="14" y="30" width="44" height="32" rx="4" fill="#9FC3D9"/><rect x="66" y="30" width="44" height="32" rx="4" fill="#A9D2BE"/>
+     <rect x="14" y="92" width="44" height="32" rx="4" fill="#E8C9A0"/><rect x="66" y="92" width="44" height="32" rx="4" fill="#9FC3D9"/>
+     <g font-family="IS" font-weight="700" font-size="11" fill="#fff"><text x="36" y="51" text-anchor="middle">A1</text><text x="88" y="51" text-anchor="middle">A2</text><text x="36" y="113" text-anchor="middle">B1</text><text x="88" y="113" text-anchor="middle">B2</text></g>
+    </g>
+    <!-- forklift -->
+    <g class="mv-fork"><g transform="translate(206 214)">
+     <rect x="0" y="22" width="62" height="40" rx="10" fill="url(#fork)"/>
+     <path d="M14 22 L18 0 L48 0 L52 22" fill="none" stroke="#5A4A46" stroke-width="4" stroke-linejoin="round"/>
+     <rect x="62" y="-8" width="6" height="72" fill="#5A4A46"/>
+     <rect x="66" y="56" width="30" height="5" rx="2" fill="#5A4A46"/>
+     <rect x="70" y="30" width="28" height="26" rx="4" fill="#C9935A"/>
+     <circle cx="14" cy="66" r="10" fill="#3A2E2C"/><circle cx="50" cy="66" r="10" fill="#3A2E2C"/>
+    </g></g>
+    <!-- avatar -->
+    <image href="img/avatar2.svg" x="352" y="210" width="72" height="90"/>
+   </svg>
+  </div>
+  <div>
+   <p class="when" style="color:var(--warm)">Juillet 2025 · Casablanca</p>
+   <h3>Optimisation des flux d'expédition</h3>
+   <p class="org"><img loading="lazy" decoding="async" src="img/logo_mafoder.png" alt="MAFODER Fonderie" style="height:34px"></p>
+   <ul class="steps">
+    <li><i style="background:var(--warm)">1</i><span><b>Diagnostic terrain :</b> analyse des flux d'une zone d'expédition qui bloquait 19 % de la production du semestre.</span></li>
+    <li><i style="background:var(--warm)">2</i><span><b>Réaménagement Lean :</b> nouveau plan d'implantation, circulation des chariots, stockage codifié, marquage au sol.</span></li>
+    <li><i style="background:var(--warm)">3</i><span><b>Gains attendus :</b> plus de palettes stockées, temps de recherche et de chargement réduits, sécurité renforcée.</span></li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="st rev">
+  <div class="art">
+   <svg viewBox="0 0 460 330" aria-hidden="true">
+    <defs>
+     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5FA"/></linearGradient>
+    </defs>
+    <ellipse cx="230" cy="302" rx="200" ry="13" fill="#000" opacity=".06"/>
+    <!-- desk -->
+    <rect x="40" y="244" width="380" height="14" rx="6" fill="#D9B98C"/>
+    <rect x="70" y="258" width="10" height="44" fill="#C9A77A"/><rect x="380" y="258" width="10" height="44" fill="#C9A77A"/>
+    <!-- monitor -->
+    <rect x="96" y="40" width="268" height="176" rx="14" fill="#3A2E2C"/>
+    <rect x="106" y="50" width="248" height="156" rx="8" fill="url(#scr)"/>
+    <rect x="218" y="216" width="24" height="22" fill="#3A2E2C"/><rect x="190" y="236" width="80" height="8" rx="4" fill="#3A2E2C"/>
+    <!-- dashboard -->
+    <rect x="116" y="60" width="228" height="14" rx="4" fill="#F2C94C" opacity=".9"/>
+    <g fill="#fff" stroke="#E3E7F0"><rect x="116" y="82" width="52" height="30" rx="5"/><rect x="174" y="82" width="52" height="30" rx="5"/><rect x="232" y="82" width="52" height="30" rx="5"/><rect x="290" y="82" width="54" height="30" rx="5"/></g>
+    <g fill="#6E8FD0"><rect x="122" y="96" width="30" height="6" rx="3"/><rect x="180" y="96" width="24" height="6" rx="3"/><rect x="238" y="96" width="34" height="6" rx="3"/><rect x="296" y="96" width="28" height="6" rx="3"/></g>
+    <rect x="116" y="120" width="140" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
+    <path class="mv-line" pathLength="1" d="M126 184 L150 160 L172 170 L196 140 L220 150 L246 130" stroke="#6E8FD0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="262" y="120" width="82" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
+    <g fill="#F2C94C"><rect x="274" y="170" width="12" height="20" rx="2"/><rect x="292" y="152" width="12" height="38" rx="2"/><rect x="310" y="140" width="12" height="50" rx="2"/></g>
+    <!-- excel/sap sources -->
+    <g transform="translate(40 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    <g transform="translate(378 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    <path d="M86 196 Q100 196 104 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <path d="M376 196 Q362 196 358 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <image href="img/avatar2.svg" x="10" y="226" width="60" height="75"/>
+   </svg>
+  </div>
+  <div>
+   <p class="when" style="color:var(--biz)">Août 2026 · Casablanca</p>
+   <h3>Digitalisation du reporting de performance</h3>
+   <p class="org"><img loading="lazy" decoding="async" src="img/logo_srm.png" alt="Logo SRM Casablanca-Settat" style="height:40px">SRM Casablanca-Settat, Société Régionale Multiservices</p>
+   <ul class="steps">
+    <li><i style="background:var(--biz)">1</i><span><b>Analyse et besoins :</b> étude du reporting de 10 entités et de 13 fichiers Excel ; référentiel de 172 lignes codifié en 215 indicateurs.</span></li>
+    <li><i style="background:var(--biz)">2</i><span><b>Conception de l'outil :</b> tableau de bord Power BI de 8 pages (Power Query, modèle en étoile, DAX) ; 25 anomalies des sources détectées et traitées.</span></li>
+    <li><i style="background:var(--biz)">3</i><span><b>Automatisation :</b> 99 indicateurs sur 215 produits automatiquement, actualisés en un clic ; hébergement des sources sur SharePoint proposé.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+</div>
+<div id="s-competences" class="part">
+<section class="w" id="competences">
+ <h2>Compétences</h2>
+ <p class="intro">Ce que j'ai appris à l'ESITH et mis en pratique en stage et en projet.</p>
+
+ <div class="grid">
+  <div class="sk">
+   <svg viewBox="0 0 150 130" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D2BE"/><stop offset="1" stop-color="#7DB89A"/></linearGradient></defs>
+    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
+    <path d="M75 30 l8 2 3 9 9 4 8-4 6 6-4 8 4 9 9 3 2 8-2 8-9 3-4 9 4 8-6 6-8-4-9 4-3 9-8 2-8-2-3-9-9-4-8 4-6-6 4-8-4-9-9-3-2-8 2-8 9-3 4-9-4-8 6-6 8 4 9-4 3-9z" fill="url(#g1)" transform="translate(0 -4) scale(1)"/>
+    <circle cx="75" cy="68" r="17" fill="#EEF6F1"/>
+    <rect x="98" y="88" width="30" height="24" rx="5" fill="#E8C9A0"/><rect x="102" y="72" width="22" height="18" rx="4" fill="#F0D7B4"/>
+   </svg>
+   <h3>Industrie &amp; performance</h3><p class="sub">Génie Industriel</p>
+   <ul><li>Lean et amélioration continue</li><li>Gestion de production</li><li>Maintenance</li><li>Logistique et supply chain</li></ul>
+  </div>
+
+  <div class="sk">
+   <svg viewBox="0 0 150 130" aria-hidden="true">
+    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4E2"/><stop offset="1" stop-color="#6E8FD0"/></linearGradient></defs>
+    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
+    <rect x="34" y="46" width="56" height="66" rx="10" fill="url(#g2)"/>
+    <path d="M48 48 Q62 22 76 48" stroke="#5576B8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="78" y="60" width="44" height="52" rx="10" fill="#F2C7B5"/>
+    <path d="M90 62 Q100 44 110 62" stroke="#E2A891" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="78" r="9" fill="#fff" opacity=".9"/><path d="M50 100 Q62 88 74 100" fill="#fff" opacity=".9"/>
+   </svg>
+   <h3>Business &amp; marketing</h3><p class="sub">Comprendre le client</p>
+   <ul><li>Études de marché et consommateur</li><li>Marketing stratégique et opérationnel</li><li>Commerce international</li></ul>
+  </div>
+
+  <div class="sk">
+   <svg viewBox="0 0 150 130" aria-hidden="true">
+    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9ADE0"/><stop offset="1" stop-color="#8B7BC4"/></linearGradient></defs>
+    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
+    <rect x="26" y="26" width="98" height="78" rx="14" fill="#fff"/>
+    <rect x="40" y="70" width="12" height="22" rx="3" fill="url(#g3)"/><rect x="58" y="56" width="12" height="36" rx="3" fill="url(#g3)"/><rect x="76" y="44" width="12" height="48" rx="3" fill="url(#g3)" opacity=".75"/>
+    <circle cx="106" cy="58" r="12" fill="#E7E2F5"/><path d="M106 58 L106 46 A12 12 0 0 1 117 62Z" fill="#8B7BC4"/>
+    <path d="M40 40 L60 48 L78 36 L96 42" stroke="#B9ADE0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <h3>Data &amp; digital</h3><p class="sub">Faire parler les chiffres</p>
+   <ul><li>Analyse statistique</li><li>Machine learning</li><li>Business intelligence</li><li>CRM et ERP</li></ul>
+  </div>
+
+  <div class="sk">
+   <svg viewBox="0 0 150 130" aria-hidden="true">
+    <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BC8E"/><stop offset="1" stop-color="#C9935A"/></linearGradient></defs>
+    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
+    <rect x="30" y="34" width="90" height="60" rx="10" fill="#3A2E2C"/>
+    <rect x="36" y="40" width="78" height="48" rx="6" fill="#F7F4EF"/>
+    <path d="M48 52 l8 6 -8 6 M62 66 h14" stroke="#C9935A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 98 L128 98 L120 108 L30 108Z" fill="url(#g4)"/>
+   </svg>
+   <h3>Outils</h3><p class="sub">Au quotidien</p>
+   <ul><li>Power BI, Power Query, Excel</li><li>SQL, Python, RStudio</li><li>SPSS, Minitab, KNIME</li><li>CATIA, Odoo</li><li>n8n, Power Automate</li></ul>
+  </div>
+ </div>
+
+ <div class="lang"><b>Langues</b><span><i></i>Arabe</span><span><i></i>Français</span><span><i></i>Anglais</span></div>
+</section>
+</div>
+<div id="s-formation" class="part">
+<section class="w" id="formation">
+ <h2>Formation</h2>
+ <p class="intro">Deux années de classes préparatoires, puis une école d'ingénieurs : la rigueur scientifique d'abord, l'entreprise ensuite.</p>
+
+ <svg viewBox="0 0 1200 380" role="img" aria-label="Chemin du lycée Errazi à l'ESITH">
+  <defs>
+   <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#F0E3D0"/></linearGradient>
+   <linearGradient id="roofP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A56C"/><stop offset="1" stop-color="#C9935A"/></linearGradient>
+   <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D65A63"/><stop offset="1" stop-color="#C8454F"/></linearGradient>
+   <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEEC"/></linearGradient>
+   <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EAF6"/><stop offset="1" stop-color="#C9D6EE"/></linearGradient>
+   <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D3BC"/><stop offset="1" stop-color="#7DB89A"/></linearGradient>
+  </defs>
+
+  <!-- LYCÉE / CPGE -->
+  <g transform="translate(170 60)">
+   <ellipse cx="150" cy="232" rx="185" ry="15" fill="#000" opacity=".06"/>
+   <path d="M20 96 L150 30 L280 96Z" fill="url(#roofP)"/>
+   <rect x="30" y="94" width="240" height="134" rx="12" fill="url(#stone)"/>
+   <circle cx="150" cy="70" r="16" fill="#FBF5EC"/><path d="M150 61 L150 70 L157 74" stroke="#C9935A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <g fill="#E9D6BC"><rect x="44" y="102" width="10" height="126" rx="3"/><rect x="246" y="102" width="10" height="126" rx="3"/></g>
+   <g fill="url(#win)"><rect x="70" y="118" width="40" height="38" rx="8"/><rect x="190" y="118" width="40" height="38" rx="8"/><rect x="70" y="172" width="40" height="38" rx="8"/><rect x="190" y="172" width="40" height="38" rx="8"/></g>
+   <path d="M128 228 L128 176 Q150 152 172 176 L172 228Z" fill="#C9935A"/>
+   <!-- books -->
+   <g transform="translate(-40 190)"><rect x="0" y="22" width="46" height="14" rx="3" fill="#BFD0F0"/><rect x="4" y="10" width="40" height="13" rx="3" fill="#F2C7B5"/><rect x="2" y="0" width="42" height="11" rx="3" fill="#C9E3D6"/></g>
+   <rect x="300" y="176" width="8" height="52" rx="4" fill="#C8A98A"/><circle cx="304" cy="166" r="24" fill="url(#leaf)"/>
+  </g>
+
+  <!-- ESITH -->
+  <g transform="translate(730 30)">
+   <ellipse cx="170" cy="262" rx="200" ry="15" fill="#000" opacity=".06"/>
+   <rect x="110" y="40" width="200" height="218" rx="12" fill="url(#white)"/>
+   <g fill="url(#win)">
+    <rect x="128" y="62" width="34" height="30" rx="6"/><rect x="176" y="62" width="34" height="30" rx="6"/><rect x="224" y="62" width="34" height="30" rx="6"/><rect x="272" y="62" width="26" height="30" rx="6"/>
+    <rect x="128" y="108" width="34" height="30" rx="6"/><rect x="176" y="108" width="34" height="30" rx="6"/><rect x="224" y="108" width="34" height="30" rx="6"/><rect x="272" y="108" width="26" height="30" rx="6"/>
+    <rect x="128" y="154" width="34" height="30" rx="6"/><rect x="176" y="154" width="34" height="30" rx="6"/><rect x="224" y="154" width="34" height="30" rx="6"/><rect x="272" y="154" width="26" height="30" rx="6"/>
+   </g>
+   <!-- red rounded tower -->
+   <path d="M20 90 Q20 60 60 56 L120 56 L120 258 L20 258Z" fill="url(#red)"/>
+   <g fill="#F7D9DB" opacity=".9"><rect x="40" y="86" width="22" height="26" rx="5"/><rect x="78" y="86" width="22" height="26" rx="5"/><rect x="40" y="132" width="22" height="26" rx="5"/><rect x="78" y="132" width="22" height="26" rx="5"/><rect x="40" y="178" width="22" height="26" rx="5"/><rect x="78" y="178" width="22" height="26" rx="5"/></g>
+   <!-- red frame accent -->
+   <rect x="250" y="40" width="60" height="218" rx="10" fill="none" stroke="#C8454F" stroke-width="8"/>
+   <rect x="168" y="204" width="60" height="54" rx="10" fill="#C8454F"/>
+   <rect x="150" y="14" width="120" height="34" rx="10" fill="#fff"/>
+   <text x="210" y="37" text-anchor="middle" font-family="IS" font-weight="700" font-size="17" fill="#2B2523">esith</text>
+   <ellipse cx="-4" cy="246" rx="26" ry="17" fill="url(#leaf)"/><ellipse cx="338" cy="248" rx="22" ry="15" fill="url(#leaf)"/>
+  </g>
+
+  <!-- path -->
+  <path d="M470 284 C560 330 640 330 700 300 C740 280 790 286 800 290" fill="none" stroke="#C9C2B8" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
+  <image href="img/avatar2.svg" x="600" y="236" width="64" height="80"/>
+  <text x="632" y="348" text-anchor="middle" font-family="IS" font-weight="700" font-size="13" fill="#7A736F">2021 → 2027</text>
+ </svg>
+
+ <div class="cols">
+  <div>
+   <p class="when" style="color:var(--prep)">2021 – 2023</p>
+   <h3>Classes préparatoires, filière PSI</h3>
+   <p class="where">Lycée Technique Errazi, El Jadida</p>
+   <p>Deux années intensives après le bac pour préparer les concours des écoles d'ingénieurs. La filière <b>PSI (Physique et Sciences de l'Ingénieur)</b> mêle mathématiques, physique et sciences de l'ingénieur : mécanique, électricité, automatique.</p>
+   <p>Ce que j'en garde : la rigueur, la résistance à la charge de travail, et le réflexe de modéliser un problème avant de le résoudre.</p>
+   <p>La prépa se termine par le <b>TIPE</b> (Travail d'Initiative Personnelle Encadré) : un projet de recherche personnel, présenté à l'oral des concours.</p>
+   <div class="tipe"><p class="tl">Mon TIPE</p><h4>Un lanceur de balles pour l'entraînement des footballeurs</h4>
+    <p>Comment envoyer des ballons à un joueur dans une direction et à une vitesse contrôlées ? J'ai conçu le mécanisme (3 degrés de liberté), dimensionné les moteurs (95 W pour lancer à 140 km/h), choisi les capteurs pilotés par Arduino, puis réglé la vitesse des moteurs avec un correcteur PI modélisé sous MATLAB.</p>
+    <a class="tipe-link" href="docs/TIPE_Sara_Oulcaid_lanceur_de_balles.pdf" target="_blank" rel="noopener">Voir la présentation du TIPE</a></div>
+  </div>
+  <div>
+   <p class="when" style="color:var(--esith)">2024 – 2027</p>
+   <h3>Cycle ingénieur, Génie Industriel</h3>
+   <p class="where">ESITH, École Supérieure des Industries du Textile et de l'Habillement, Casablanca</p>
+   <p>Une école d'ingénieurs d'État dont le cycle ingénieur en Génie Industriel est <b>accrédité par la CTI</b> (Commission des Titres d'Ingénieur, France) et porte le <b>label européen EUR-ACE</b> depuis 2023. Le <b>Génie Industriel</b> apprend à organiser la production, la logistique et la performance d'une entreprise.</p>
+   <p>Mon option, <b>Business &amp; Data Management</b>, ajoute le côté client et décision : études de marché, marketing, CRM, analyse de données et business intelligence. C'est ce double regard, industrie et business, qui guide mes projets.</p>
+   <a class="prog" href="docs/Programme_ESITH_GI_BDM.pdf" target="_blank" rel="noopener">Voir le programme de la formation</a>
+  </div>
+ </div>
+</section>
 </div>
 <div id="s-engagements" class="part">
 <section class="w" id="engagements">
@@ -967,15 +967,15 @@ f.addEventListener("submit", async e => {
 
  // apparition des blocs au défilement
  document.documentElement.classList.add("mv-on");
- const sel = ".part h2, .part .intro, #s-formation .cols > div, #s-competences .sk, #s-stages .st, #s-projets .p, #s-engagements .story, #s-engagements .likes, #cv .cv-txt, #cv .cv-paper, #s-contact .row > div, .mv-line";
+ const sel = ".part h2, .part .intro, .mv-line"; // seuls les titres apparaissent : le contenu reste toujours visible
  const items = [...document.querySelectorAll(sel)];
  items.forEach(el => { if (!el.classList.contains("mv-line")) el.classList.add("rv"); });
  const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const sibs = [...e.target.parentNode.children].filter(c => c.classList.contains("rv"));
-  e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 4) * 90 + "ms";
+  e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target), 3) * 60 + "ms";
   e.target.classList.add("in"); io.unobserve(e.target);
- }), { rootMargin: "0px 0px -8% 0px" });
+ }), { rootMargin: "0px 0px 12% 0px" });
  items.forEach(el => io.observe(el));
  setTimeout(() => items.forEach(el => el.classList.add("in")), 4000); // filet de sécurité
 
@@ -989,12 +989,6 @@ f.addEventListener("submit", async e => {
  });
  hero.addEventListener("pointerleave", () => layers.forEach(([el]) => el.style.transform = ""));
 
- // chiffres de l'accueil qui défilent
- hero.querySelectorAll(".stat strong").forEach((el, i) => {
-  const end = +el.textContent; let t0;
-  const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-  setTimeout(() => requestAnimationFrame(step), 900 + i * 150);
- });
 })();
 (()=>{
  // barre du haut : apparaît une fois l'accueil passé

@@ -151,7 +151,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #s-stages .intro{text-align:center;color:var(--muted);margin:10px auto 0;max-width:520px}
 #s-stages .st{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:60px}
 #s-stages .st.rev .art{order:2}
+#s-stages .art{position:relative}
 #s-stages .art svg{width:100%;max-width:460px;display:block;margin:0 auto}
+#s-stages .art .snap{position:absolute;right:-34px;bottom:-46px;width:40%;background:#fff;padding:6px 6px 24px;border-radius:5px;box-shadow:0 18px 32px -18px rgba(43,37,35,.55);transform:rotate(4deg)}
+#s-stages .art .snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+#s-stages .art .snap figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--muted)}
 #s-stages .when{font-size:13px;font-weight:700;letter-spacing:.02em}
 #s-stages .st h3{font:700 25px/1.2 IS;margin:4px 0 2px}
 #s-stages .org{color:var(--muted);font-size:14.5px;margin:10px 0 18px;display:flex;align-items:center;gap:12px}
@@ -574,6 +578,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <!-- avatar -->
     <image href="img/avatar2.svg" x="352" y="210" width="72" height="90"/>
    </svg>
+   <figure class="snap"><img loading="lazy" decoding="async" src="img/mafoder_zone.jpg" alt="La zone d'expédition de MAFODER Fonderie, avec les pièces en attente"><figcaption>La zone d'expédition, sur le terrain</figcaption></figure>
   </div>
   <div>
    <p class="when" style="color:var(--warm)">Juillet 2025 · Casablanca</p>

@@ -341,6 +341,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* titres découpés en mots pour l'animation */
 .w-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .w-in{display:inline-block}
+/* aucune section ne doit devenir une zone de défilement à part (sinon la molette « bloque ») */
+.part{height:auto!important;overflow:visible!important}
+#accueil{overflow-x:clip!important}
 /* contraste des textes secondaires (lisibilité AA) */
 #accueil,#s-formation,#s-competences,#s-stages,#s-projets,#s-engagements,#s-contact{--muted:#66605C}
 </style>

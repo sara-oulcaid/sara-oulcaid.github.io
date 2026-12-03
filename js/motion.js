@@ -7,20 +7,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const desktop = matchMedia("(min-width: 821px)").matches;
 
-  // Défilement fluide
-  if (window.Lenis) {
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-      const target = $(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { offset: -64, duration: 1.4 });
-    }));
-  }
-
   // ---------- Accueil ----------
   const hero = $("#accueil");
   const ghost = $$(".ghost span", hero), oval = $(".oval", hero), badges = $$(".badge", hero);
@@ -82,15 +68,11 @@
     const loop = i % 2
       ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 26, ease: "none", repeat: -1 })
       : gsap.to(track, { xPercent: -50, duration: 22, ease: "none", repeat: -1 });
-    ScrollTrigger.create({
-      trigger: m, start: "top bottom", end: "bottom top",
-      onUpdate: self => {
-        const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 250, 7);
-        gsap.timeline({ overwrite: true })
-          .to(loop, { timeScale: boost, duration: 0.15 })
-          .to(loop, { timeScale: 1, duration: 1.2, ease: "power2.out" });
-      }
-    });
+    // le bandeau accélère quand on défile vite, puis revient doucement à sa vitesse
+    let boost = 1;
+    ScrollTrigger.create({ trigger: m, start: "top bottom", end: "bottom top",
+      onUpdate: self => { boost = Math.max(boost, 1 + Math.min(Math.abs(self.getVelocity()) / 300, 5)); } });
+    gsap.ticker.add(() => { boost += (1 - boost) * 0.06; loop.timeScale(boost); });
     gsap.fromTo(m, { rotation: i % 2 ? 2 : -2 }, { rotation: i % 2 ? -2 : 2, ease: "none",
       scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true } });
   });
@@ -147,7 +129,6 @@
   gsap.from("#s-contact .art", { scale: 0.6, rotation: -10, opacity: 0, duration: 1.3, ease: "back.out(1.6)", scrollTrigger: { trigger: "#s-contact", start: "top 80%", once: true } });
   gsap.from("#s-contact form > *, #s-contact .links a", { y: 50, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.07, scrollTrigger: { trigger: "#s-contact form", start: "top 88%", once: true } });
 
-  // Les images chargées tard décalent la page : on recalcule les déclencheurs
-  addEventListener("load", () => ScrollTrigger.refresh());
-  $$("img[loading=lazy]").forEach(img => img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true }));
+  // un seul recalcul quand toutes les images sont là
+  addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 })();

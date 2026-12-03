@@ -113,6 +113,10 @@
     const art = $(".pile svg", story);
     if (art) tl.from(art, { y: 120, opacity: 0, duration: 1.2, ease: "expo.out" }, 0);
   });
+  gsap.from("#s-engagements .more li", {
+    x: i => (i % 2 ? 90 : -90), opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.08,
+    scrollTrigger: { trigger: "#s-engagements .more ul", start: "top 88%", once: true }
+  });
   gsap.from("#s-engagements .like", {
     y: 80, scale: 0.4, opacity: 0, duration: 1, ease: "back.out(2.5)", stagger: 0.09,
     scrollTrigger: { trigger: "#s-engagements .likes", start: "top 90%", once: true }

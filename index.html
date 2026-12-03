@@ -236,6 +236,16 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #s-engagements .ph{position:absolute;background:#fff;padding:8px 8px 30px;border-radius:6px;box-shadow:0 18px 36px -20px rgba(43,37,35,.45)}
 #s-engagements .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
 #s-engagements .ph figcaption{position:absolute;left:10px;right:10px;bottom:7px;font-size:12px;color:var(--muted);text-align:center}
+#s-engagements .more{max-width:980px;margin:90px auto 0}
+#s-engagements .more h3{font:700 24px/1.2 IS;text-align:center}
+#s-engagements .more .sub{text-align:center;color:var(--muted);margin:6px 0 30px}
+#s-engagements .more ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+#s-engagements .more li{display:grid;grid-template-columns:12px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+#s-engagements .more li i{width:10px;height:10px;border-radius:50%;margin-top:7px}
+#s-engagements .more li b{display:block;font-weight:700}
+#s-engagements .more li span{font-size:14px;color:#4a4340}
+@media (max-width:760px){#s-engagements .more{margin-top:60px}
+#s-engagements .more ul{grid-template-columns:1fr}}
 #s-engagements .likes{display:flex;justify-content:center;gap:42px;flex-wrap:wrap;margin-top:80px}
 #s-engagements .like{text-align:center;width:120px}
 #s-engagements .like svg{width:72px;height:72px;display:block;margin:0 auto 8px}
@@ -852,6 +862,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
    </svg>
    <figure class="ph" style="left:-4%;bottom:0;width:36%;height:200px;transform:rotate(-3deg);z-index:3"><img loading="lazy" decoding="async" src="img/ab_essai.jpg" alt="Essai en bac : la bouteille avec espace d'air reste en surface, la bouteille témoin descend"><figcaption>Notre essai en bac</figcaption></figure>
   </div>
+ </div>
+
+ <div class="more">
+  <h3>Et aussi</h3>
+  <p class="sub">D'autres engagements à l'ESITH et en dehors.</p>
+  <ul>
+   <li><i style="background:var(--biz)"></i><div><b>Forum Odyssée, forum entreprises de l'ESITH</b><span>Responsable : organisation et relations avec les entreprises partenaires.</span></div></li>
+   <li><i style="background:var(--biz)"></i><div><b>Comité Sportif ESITH</b><span>Responsable communication ; conseillère pour le programme de la conférence 2026.</span></div></li>
+   <li><i style="background:#3E8E5E"></i><div><b>Club Jeunes Leaders Marocains</b><span>Membre : actions citoyennes et caravanes humanitaires.</span></div></li>
+   <li><i style="background:#3E8E5E"></i><div><b>La Goutte d'Or</b><span>Membre.</span></div></li>
+   <li><i style="background:#C9935A"></i><div><b>AE SVT</b><span>Membre.</span></div></li>
+   <li><i style="background:#C9935A"></i><div><b>Jeunes Reporters</b><span>Membre.</span></div></li>
+  </ul>
  </div>
 
  <div class="likes" aria-label="Centres d'intérêt">

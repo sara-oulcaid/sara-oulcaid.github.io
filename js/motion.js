@@ -21,10 +21,13 @@
 
   // en descendant : le nom s'écarte, l'avatar recule, les bulles s'envolent
   const heroOut = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
-  gsap.to(ghost[0], { xPercent: -60, opacity: 0.2, scrollTrigger: heroOut });
-  gsap.to(ghost[1], { xPercent: 60, opacity: 0.2, scrollTrigger: heroOut });
-  gsap.to(oval, { yPercent: 35, scale: 0.75, scrollTrigger: heroOut });
-  badges.forEach((b, i) => gsap.to(b, { y: -180 - i * 70, rotation: i % 2 ? 12 : -12, opacity: 0, scrollTrigger: heroOut }));
+  // départ explicite : en remontant, tout revient exactement à l'état de l'accueil
+  const back = { immediateRender: false, scrollTrigger: heroOut };
+  gsap.fromTo(ghost[0], { xPercent: 0, opacity: 1 }, { xPercent: -60, opacity: 0.2, ...back });
+  gsap.fromTo(ghost[1], { xPercent: 0, opacity: 1 }, { xPercent: 60, opacity: 0.2, ...back });
+  gsap.fromTo(oval, { yPercent: 0, scale: 1, rotation: 0, opacity: 1 }, { yPercent: 35, scale: 0.75, ...back });
+  badges.forEach((b, i) => gsap.fromTo(b, { y: 0, rotation: 0, scale: 1, opacity: 1 },
+    { y: -180 - i * 70, rotation: i % 2 ? 12 : -12, opacity: 0, ...back }));
 
   // profondeur à la souris
   if (desktop) {

@@ -380,6 +380,35 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #accueil,#s-formation,#s-competences,#s-stages,#s-projets,#s-engagements,#s-contact{--muted:#66605C}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sara Oulcaid","jobTitle":"Élève-ingénieure en Génie Industriel, option Business & Data Management","alumniOf":{"@type":"CollegeOrUniversity","name":"ESITH Casablanca"},"address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"url":"https://sara-oulcaid.vercel.app/","image":"https://sara-oulcaid.vercel.app/img/sara_rond.png","sameAs":["https://www.linkedin.com/in/sara-oulcaid","https://github.com/sara-oulcaid"]}</script>
+<style>
+/* téléphone uniquement : la version ordinateur ne lit pas ces règles */
+.burger{display:none}
+@media (max-width:820px){
+ #accueil .ghost{display:none}
+ #accueil .stats{flex-wrap:nowrap;gap:12px;width:100%;justify-content:space-between}
+ #accueil .stat{font-size:10.5px;gap:6px}
+ #accueil .stat strong{font-size:24px}
+ #s-projets .grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:6px 16px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #s-projets .grid::-webkit-scrollbar{display:none}
+ #s-projets .grid>.p{flex:0 0 84%;min-width:0;scroll-snap-align:center}
+ #s-projets .swipe{display:block;text-align:center;font-size:12.5px;color:#7A7A78;margin-top:4px}
+ .marquee{display:none}
+ #s-formation .w>svg,#s-formation svg[aria-label^="Chemin"]{display:none}
+ #cv .cv-paper{display:none}
+ #cv .cv-w{padding-bottom:10px}
+ #s-engagements .likes{gap:10px;margin-top:50px;flex-wrap:nowrap;justify-content:space-between}
+ #s-engagements .like{width:auto;flex:1}
+ #s-engagements .like svg{width:44px;height:44px}
+ #s-engagements .like span{font-size:12px}
+ #s-contact .art svg{max-width:170px}
+ .burger{display:grid;place-items:center;width:40px;height:40px;margin-right:-8px;border:0;background:transparent;color:#2B2523;cursor:pointer}
+ .burger svg{width:22px;height:22px}
+ .topbar nav{display:none!important}
+ .topbar.open nav{display:flex!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#EEEEEC;border-bottom:1px solid rgba(0,0,0,.08);padding:6px 16px 14px;box-shadow:0 16px 30px -20px rgba(0,0,0,.3)}
+ .topbar.open nav a,.topbar.open nav a.opt{display:block!important;padding:12px 0;font-size:16px;border-bottom:1px solid rgba(0,0,0,.06)}
+ .topbar.open nav a:last-child{border-bottom:0}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#projets">Aller au contenu</a>
@@ -395,6 +424,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <a href="#cv">CV</a>
   <a href="#contact">Contact</a>
  </nav>
+ <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div id="accueil" class="part">
 <div class="stage">
@@ -434,6 +464,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <button type="button" data-f="biz" aria-pressed="false">Business &amp; data client</button>
  </div>
 
+ <p class="swipe" hidden>Faites glisser pour voir les autres projets →</p>
  <div class="grid">
   <article class="p" data-c="biz">
    <div class="vis split">
@@ -1037,6 +1068,10 @@ f.addEventListener("submit", async e => {
  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach((a,i)=>a.classList.toggle("cur",secs[i]===e.target))}),{rootMargin:"-45% 0px -50% 0px"});
  secs.forEach(s=>s&&io.observe(s));
+ const burger=bar.querySelector(".burger");
+ const setOpen=o=>{bar.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu")};
+ burger.addEventListener("click",()=>setOpen(!bar.classList.contains("open")));
+ links.forEach(a=>a.addEventListener("click",()=>setOpen(false)));
 
 })();
 </script>

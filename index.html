@@ -289,8 +289,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #s-contact .lead{color:#4a4340;margin:12px 0 26px;max-width:470px}
 #s-contact form{display:grid;gap:18px;max-width:470px}
 #s-contact label{display:block;font-size:13px;font-weight:500;color:var(--muted)}
-#s-contact input{width:100%;font:400 16px IS;padding:8px 0 10px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);outline:none}
-#s-contact input:focus{border-bottom-color:var(--biz)}
+#s-contact input,#s-contact textarea{width:100%;font:400 16px IS;resize:vertical;padding:8px 0 10px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);outline:none}
+#s-contact input:focus,#s-contact textarea:focus{border-bottom-color:var(--biz)}
 #s-contact button:disabled{opacity:.6;cursor:default}
 #s-contact button{justify-self:start;font:500 16px IS;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:13px 26px;cursor:pointer;margin-top:4px}
 #s-contact button:focus-visible,#s-contact a:focus-visible{outline:2px solid var(--biz);outline-offset:3px}
@@ -962,9 +962,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
   <div>
    <h2>Restons en contact</h2>
-   <p class="lead">Un sujet de PFE à me proposer ? Laissez votre adresse e-mail et je reviens vers vous rapidement, ou écrivez-moi directement.</p>
+   <p class="lead">Un sujet de PFE à me proposer ? Laissez votre adresse e-mail et, si vous le souhaitez, quelques mots sur le sujet : je reviens vers vous rapidement.</p>
    <form id="f" novalidate>
     <div><label for="e">E-mail professionnel</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="s">Votre sujet ou votre message (facultatif)</label><textarea id="s" name="sujet" rows="3" maxlength="1000" placeholder="Ex. : PFE en supply chain, 6 mois, Casablanca"></textarea></div>
     <button type="submit">Être recontacté</button>
     <p class="ok" id="ok" role="status">Merci ! Je reviens vers vous rapidement. Un e-mail de confirmation est en route.</p>
     <p class="note">Votre adresse sert uniquement à vous recontacter.</p>
@@ -1009,6 +1010,7 @@ f.addEventListener("submit", async e => {
  {
   const d = new FormData();
   d.append("EMAIL", mail.value);
+  d.append("SUJET", document.getElementById("s").value.trim());
   d.append("email_address_check", "");
   d.append("locale", "fr");
   try { await fetch(BREVO_URL, { method: "POST", body: d, mode: "no-cors" }); }

@@ -2,6 +2,7 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -18,16 +19,6 @@
     .from(oval, { y: 220, scale: 0.6, rotation: -6, opacity: 0, duration: 1.5 }, 0.15)
     .from(badges, { scale: 0, rotation: () => gsap.utils.random(-25, 25), opacity: 0, duration: 1.1, ease: "back.out(2.2)", stagger: 0.12 }, 0.6)
     .from("#accueil footer > *", { y: 60, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.7);
-
-  // en descendant : le nom s'écarte, l'avatar recule, les bulles s'envolent
-  const heroOut = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
-  // départ explicite : en remontant, tout revient exactement à l'état de l'accueil
-  const back = { immediateRender: false, scrollTrigger: heroOut };
-  gsap.fromTo(ghost[0], { xPercent: 0, opacity: 1 }, { xPercent: -60, opacity: 0.2, ...back });
-  gsap.fromTo(ghost[1], { xPercent: 0, opacity: 1 }, { xPercent: 60, opacity: 0.2, ...back });
-  gsap.fromTo(oval, { yPercent: 0, scale: 1, rotation: 0, opacity: 1 }, { yPercent: 35, scale: 0.75, ...back });
-  badges.forEach((b, i) => gsap.fromTo(b, { y: 0, rotation: 0, scale: 1, opacity: 1 },
-    { y: -180 - i * 70, rotation: i % 2 ? 12 : -12, opacity: 0, ...back }));
 
   // profondeur à la souris
   if (desktop) {

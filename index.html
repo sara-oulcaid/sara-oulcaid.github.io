@@ -161,12 +161,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #s-stages .art svg{width:100%;max-width:460px;display:block;margin:0 auto}
 #s-stages .art .snap{position:absolute;right:-34px;bottom:-46px;width:40%;background:#fff;padding:6px 6px 24px;border-radius:5px;box-shadow:0 18px 32px -18px rgba(43,37,35,.55);transform:rotate(4deg)}
 #s-stages .art .snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-#s-stages .art .snap.slide{right:auto;left:-30px;width:58%;transform:rotate(-3deg)}
-#s-stages .art .snap.slide.r{left:auto;right:-30px;transform:rotate(3deg)}
+#s-stages .art .snap.slide{position:relative;right:auto;left:auto;bottom:auto;display:block;width:72%;margin:-6px auto 0;transform:rotate(-2deg)}
+#s-stages .art .snap.slide.r{transform:rotate(2deg)}
 #s-stages .art .snap.slide img{aspect-ratio:16/9;object-fit:contain;background:#fff}
-@media (max-width:820px){#s-stages .art .snap.slide{left:2%;bottom:-30px;width:74%}
-#s-stages .art .snap.slide.r{left:auto;right:2%}
-#s-stages .st:has(.slide) .art{margin-bottom:56px}}
+@media (max-width:820px){#s-stages .art .snap.slide{width:86%}}
 #s-stages .art .snap figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--muted)}
 #s-stages .when{font-size:13px;font-weight:700;letter-spacing:.02em}
 #s-stages .st h3{font:700 25px/1.2 IS;margin:4px 0 2px}

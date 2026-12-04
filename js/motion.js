@@ -20,6 +20,18 @@
     .from(badges, { scale: 0, rotation: () => gsap.utils.random(-25, 25), opacity: 0, duration: 1.1, ease: "back.out(2.2)", stagger: 0.12 }, 0.6)
     .from("#accueil footer > *", { y: 60, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.7);
 
+  // les chiffres montent jusqu'à leur valeur, une seule fois, pendant l'apparition du bas de l'accueil
+  $$("#accueil .stat strong").forEach((el, i) => {
+    const end = parseInt(el.textContent, 10);
+    if (!end) return;
+    el.style.fontVariantNumeric = "tabular-nums";
+    const n = { v: 0 };
+    el.textContent = "0";
+    gsap.to(n, { v: end, duration: 1.6, delay: 1 + i * 0.15, ease: "power2.out",
+      onUpdate: () => { el.textContent = Math.round(n.v); } });
+    gsap.fromTo(el, { scale: 0.6 }, { scale: 1, duration: 0.9, delay: 1 + i * 0.15, ease: "back.out(2.5)", transformOrigin: "50% 80%" });
+  });
+
   // profondeur à la souris
   if (desktop) {
     const layers = [[oval, 22], ...badges.map((b, i) => [b, 34 + i * 8])];

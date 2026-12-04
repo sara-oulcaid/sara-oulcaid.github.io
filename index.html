@@ -91,8 +91,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #accueil .b3{left:calc(50% - 300px);top:70%}
 #accueil .b4{right:calc(50% - 310px);top:22%}
 #accueil footer{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 36px 28px;position:relative;z-index:5;gap:30px}
-#accueil .intro{display:flex;gap:14px;align-items:flex-start;max-width:420px;font-size:13px}
-#accueil .arrow{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:15px}
+#accueil .pitch{max-width:560px}
+#accueil .who{font-size:13px;color:var(--muted)}
+#accueil .seek{font:500 clamp(19px,1.7vw,23px)/1.35 IS;letter-spacing:-.01em;margin:6px 0 16px}
+#accueil .cta{display:flex;gap:12px;flex-wrap:wrap}
+#accueil .cta a{font-size:14px;font-weight:500;text-decoration:none;border-radius:999px;padding:11px 20px}
+#accueil .go{background:var(--ink);color:#fff}
+#accueil .dl{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+#accueil .cta a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #accueil .stats{display:flex;gap:38px;align-items:center}
 #accueil .stat{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--muted);line-height:1.25}
 #accueil .stat strong{font:500 28px IS;color:var(--ink)}
@@ -381,6 +387,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <a class="opt" href="#stages">Stages</a>
   <a class="opt" href="#competences">Compétences</a>
   <a class="opt" href="#formation">Formation</a>
+  <a class="opt" href="#engagements">Engagements</a>
   <a href="#cv">CV</a>
   <a href="#contact">Contact</a>
  </nav>
@@ -388,7 +395,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div id="accueil" class="part">
 <div class="stage">
  <header>
-  <div class="me"><img src="img/sara_rond.png" alt="Photo de Sara Oulcaid" width="80" height="80"><div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Industrie × Business × Data</span></div></div>
+  <div class="me"><img src="img/sara_rond.png" alt="Photo de Sara Oulcaid" width="80" height="80"><div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Data &amp; business · Génie Industriel</span></div></div>
   <nav class="nav"><a href="#projets">Projets</a><a href="#stages">Stages</a><a href="#cv">CV</a><a class="pill" href="#contact"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
  </header>
  <div class="center">
@@ -400,7 +407,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <div class="badge b4"><b>Power BI · Python · SQL</b>Mes outils au quotidien</div>
  </div>
  <footer>
-  <div class="intro"><span class="arrow">↓</span><p>Élève-ingénieure en Génie Industriel, option Business &amp; Data Management, à l'ESITH. Je relie l'usine, le client et la donnée pour aider à décider.</p></div>
+  <div class="pitch">
+   <p class="who">Élève-ingénieure en Génie Industriel, option Business &amp; Data Management, à l'ESITH</p>
+   <p class="seek">Je cherche un stage de fin d'études de 6 mois, dès février 2027, en analyse de données, CRM et marketing analytique.</p>
+   <div class="cta"><a class="go" href="#projets">Voir mes projets</a><a class="dl" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener">Télécharger le CV</a></div>
+  </div>
   <div class="stats">
    <div class="stat"><strong>2</strong>stages en<br>entreprise</div>
    <div class="stat"><strong>7</strong>projets<br>industrie, business, data</div>
@@ -637,7 +648,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
    <ul class="steps">
     <li><i style="background:var(--biz)">1</i><span><b>Analyse et besoins :</b> étude du reporting de 10 entités et de 13 fichiers Excel ; référentiel de 172 lignes codifié en 215 indicateurs.</span></li>
     <li><i style="background:var(--biz)">2</i><span><b>Conception de l'outil :</b> tableau de bord Power BI de 8 pages (Power Query, modèle en étoile, DAX) ; 25 anomalies des sources détectées et traitées.</span></li>
-    <li><i style="background:var(--biz)">3</i><span><b>Automatisation :</b> 99 indicateurs sur 215 produits automatiquement, actualisés en un clic ; création de flux d’automatisation sous Power Automate.</span></li>
+    <li><i style="background:var(--biz)">3</i><span><b>Automatisation :</b> 90 indicateurs automatisés, actualisés en un clic ; création de flux d’automatisation sous Power Automate.</span></li>
    </ul>
   </div>
  </div>
@@ -946,14 +957,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
   <div>
    <h2>Restons en contact</h2>
-   <p class="lead">Laissez votre adresse e-mail pour recevoir mon CV et les liens vers mes projets, ou écrivez-moi directement.</p>
+   <p class="lead">Un sujet de PFE à me proposer ? Laissez votre adresse e-mail et je reviens vers vous rapidement, ou écrivez-moi directement.</p>
    <form id="f" novalidate>
-    <div><label for="n">Nom</label><input id="n" name="nom" autocomplete="name"></div>
     <div><label for="e">E-mail professionnel</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-    <div><label for="c">Entreprise (facultatif)</label><input id="c" name="entreprise" autocomplete="organization"></div>
-    <button type="submit">Recevoir le CV</button>
-    <p class="ok" id="ok" role="status">C'est envoyé : vérifiez votre boîte de réception.</p>
-    <p class="note">Votre adresse sert uniquement à vous envoyer mon CV.</p>
+    <button type="submit">Être recontacté</button>
+    <p class="ok" id="ok" role="status">Merci ! Je reviens vers vous rapidement. Un e-mail de confirmation est en route.</p>
+    <p class="note">Votre adresse sert uniquement à vous recontacter.</p>
    </form>
    <div class="links">
     <a href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le CV</a>
@@ -988,7 +997,7 @@ f.addEventListener("submit", async e => {
  btn.disabled = true; btn.textContent = "Envoi…";
  if (!BREVO_URL) {
   // tant que Brevo n'est pas relié, on n'annonce pas d'envoi : on donne l'adresse directe
-  btn.disabled = false; btn.textContent = "Recevoir le CV";
+  btn.disabled = false; btn.textContent = "Être recontacté";
   ok.textContent = "L'envoi automatique arrive bientôt. En attendant, écrivez-moi à oulcaidsara23@gmail.com ou téléchargez le CV ci-dessous.";
   ok.style.display = "block"; return;
  }
@@ -998,7 +1007,7 @@ f.addEventListener("submit", async e => {
   d.append("email_address_check", "");
   d.append("locale", "fr");
   try { await fetch(BREVO_URL, { method: "POST", body: d, mode: "no-cors" }); }
-  catch { btn.disabled = false; btn.textContent = "Recevoir le CV"; ok.textContent = "L'envoi n'a pas abouti. Réessayez ou écrivez-moi directement."; ok.style.display = "block"; return; }
+  catch { btn.disabled = false; btn.textContent = "Être recontacté"; ok.textContent = "L'envoi n'a pas abouti. Réessayez ou écrivez-moi directement."; ok.style.display = "block"; return; }
  }
  f.reset(); btn.textContent = "Envoyé"; ok.style.display = "block";
 });

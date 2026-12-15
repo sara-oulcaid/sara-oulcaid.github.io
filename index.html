@@ -427,6 +427,77 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  .topbar.open nav a:last-child{border-bottom:0}
 }
 </style>
+<style>
+/* téléphone : cartes, frise, menu flottant (la version ordinateur ne lit pas ces règles) */
+.mfold,.totop{display:none}
+@media (max-width:760px){
+ /* barre flottante en pilule */
+ .topbar{left:10px;right:10px;top:max(10px,env(safe-area-inset-top));padding:6px 6px 6px 8px;border-radius:999px;border:1px solid rgba(0,0,0,.07);
+  background:rgba(247,246,243,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 30px -20px rgba(43,37,35,.5);transform:translateY(-140%)}
+ .topbar.on{transform:none}
+ .topbar .brand img{width:32px;height:32px}
+ .topbar.open nav{top:calc(100% + 8px)!important;border-radius:20px;border:1px solid rgba(0,0,0,.07)!important;background:rgba(247,246,243,.97)!important;padding:6px 20px 10px!important;box-shadow:0 24px 40px -24px rgba(43,37,35,.45)!important}
+ .topbar.open nav a{animation:mIn .4s cubic-bezier(.2,.8,.2,1) both}
+ .topbar.open nav a:nth-child(2){animation-delay:.03s}.topbar.open nav a:nth-child(3){animation-delay:.06s}.topbar.open nav a:nth-child(4){animation-delay:.09s}
+ .topbar.open nav a:nth-child(5){animation-delay:.12s}.topbar.open nav a:nth-child(6){animation-delay:.15s}.topbar.open nav a:nth-child(7){animation-delay:.18s}
+ @keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+ /* accueil plus serré, chiffres en tuiles */
+ #accueil .stage{min-height:auto}
+ #accueil .center{flex:none;padding:6px 0 0}
+ #accueil .oval{width:min(240px,58vw)}
+ #accueil .stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%;margin-top:6px}
+ #accueil .stat{flex-direction:column;align-items:flex-start!important;gap:2px!important;padding:12px 12px 13px;border-radius:16px;background:#F7F6F3;border:1px solid rgba(0,0,0,.06);font-size:11px!important;line-height:1.3}
+ #accueil .stat strong{font-size:30px!important;text-align:left!important;line-height:1.1}
+
+ /* titres alignés à gauche, comme une lecture de fiche */
+ .part h2{text-align:left!important}
+ .part .intro{text-align:left!important;margin-left:0!important}
+
+ /* cartes */
+ #s-projets .grid>.p,#s-stages .st,#s-engagements .story,#s-competences .sk{background:#F7F6F3;border:1px solid rgba(0,0,0,.06);border-radius:22px;box-shadow:0 18px 40px -32px rgba(43,37,35,.55)}
+ #s-projets .grid>.p{padding:14px}
+
+ /* stages : une carte par stage, détails repliables */
+ #s-stages .st{padding:16px 16px 18px;gap:14px!important;margin-top:20px!important}
+ #s-stages .art{order:-1;transform:none!important}
+ #s-stages .art>svg{display:none}
+ #s-stages .art .snap{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;width:100%!important;margin:0!important;transform:none!important}
+ #s-stages .art .snap img{height:150px;width:100%;object-fit:cover;object-position:top;border-radius:10px}
+ #s-stages .st.fold .steps li:nth-child(n+2){display:none}
+
+ /* compétences en tuiles */
+ #s-competences .grid{gap:10px!important}
+ #s-competences .sk{padding:16px 10px}
+
+ /* formation : frise verticale qui se remplit au défilement */
+ #s-formation .cols{position:relative;padding-left:28px;gap:30px!important}
+ #s-formation .cols::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:rgba(0,0,0,.08)}
+ #s-formation .cols::after{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:#2B2523;transform-origin:top;transform:scaleY(var(--fp,0))}
+ #s-formation .cols>*{position:relative}
+ #s-formation .cols>*::before{content:"";position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:#EEEEEC;border:3px solid #2B2523;z-index:1}
+
+ /* engagements : une carte par histoire, suite repliée */
+ #s-engagements .story{padding:16px 16px 18px;margin-top:20px!important;gap:16px!important}
+ #s-engagements .story.fold .txt h3~p~p{display:none}
+ #s-engagements .pile{height:250px!important}
+ #s-formation .fsnap{float:none!important;width:82%!important;max-width:none!important;margin:12px 0 14px!important;transform:rotate(-1.5deg)}
+
+ /* boutons ajoutés */
+ .part .mfold{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0!important;padding:9px 16px!important;border-radius:999px;border:1px solid rgba(0,0,0,.14)!important;background:#fff!important;color:#2B2523;font:500 14px IS,system-ui,sans-serif;cursor:pointer}
+ .mfold::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+ .mfold[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+ .totop{display:grid;place-items:center;position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:#2B2523;color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
+ .totop.on{opacity:1;transform:none;pointer-events:auto}
+ .totop svg{width:20px;height:20px}
+ .mfold:focus-visible,.totop:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
+
+ /* les cartes montent à leur arrivée */
+ .mrv{opacity:0;transform:translateY(36px) scale(.97);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+ .mrv.in{opacity:1;transform:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.mrv{opacity:1;transform:none}#s-formation .cols::after{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#projets">Aller au contenu</a>
@@ -1100,6 +1171,54 @@ f.addEventListener("submit", async e => {
  burger.addEventListener("click",()=>setOpen(!bar.classList.contains("open")));
  links.forEach(a=>a.addEventListener("click",()=>setOpen(false)));
 
+})();
+</script>
+<button class="totop" type="button" aria-label="Revenir en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{
+ // version téléphone uniquement
+ if(!matchMedia("(max-width:760px)").matches)return;
+ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const refresh=()=>window.ScrollTrigger&&ScrollTrigger.refresh();
+
+ const fold=(box,anchor,closed,open)=>{
+  box.classList.add("fold");
+  const b=document.createElement("button");
+  b.type="button";b.className="mfold";b.textContent=closed;b.setAttribute("aria-expanded","false");
+  anchor.after(b);
+  b.addEventListener("click",()=>{
+   const shut=box.classList.toggle("fold");
+   b.textContent=shut?closed:open;b.setAttribute("aria-expanded",String(!shut));
+   if(shut)box.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"});
+   refresh();
+  });
+ };
+ document.querySelectorAll("#s-stages .st").forEach(st=>{
+  const ul=st.querySelector(".steps");
+  if(ul&&ul.children.length>1)fold(st,ul,"Voir les détails","Réduire");
+ });
+ document.querySelectorAll("#s-engagements .story").forEach(story=>{
+  const txt=story.querySelector(".txt");
+  if(txt&&txt.querySelectorAll("h3~p").length>1)fold(story,txt.lastElementChild,"Lire la suite","Réduire");
+ });
+
+ // bouton retour en haut
+ const top=document.querySelector(".totop"),hero=document.getElementById("accueil");
+ new IntersectionObserver(([e])=>top.classList.toggle("on",!e.isIntersecting),{threshold:.1}).observe(hero);
+ top.addEventListener("click",()=>scrollTo({top:0,behavior:calm?"auto":"smooth"}));
+
+ // frise de formation
+ const cols=document.querySelector("#s-formation .cols");
+ if(cols){
+  const fill=()=>{const r=cols.getBoundingClientRect(),v=innerHeight*.7;cols.style.setProperty("--fp",Math.min(1,Math.max(0,(v-r.top)/r.height)).toFixed(3))};
+  addEventListener("scroll",fill,{passive:true});fill();
+ }
+
+ // apparition des cartes
+ if(calm)return;
+ const cards=document.querySelectorAll("#s-stages .st,#s-engagements .story,#s-engagements .more,#cv .cv-txt,#s-contact form");
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+ cards.forEach(c=>{c.classList.add("mrv");io.observe(c)});
 })();
 </script>
 <script src="js/gsap.min.js"></script>

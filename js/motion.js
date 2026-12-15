@@ -4,8 +4,13 @@
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const $ = (s, r = document) => (r ? r.querySelector(s) : null);
+  const $$ = (s, r = document) => (r ? [...r.querySelectorAll(s)] : []);
+  // chaque page n'a que sa rubrique : on ignore les animations dont la cible n'existe pas
+  const has = t => t != null && (typeof t !== "string" || !!document.querySelector(t)) && (!Array.isArray(t) || t.length > 0);
+  const ok = (t, v) => has(t) && (!v || !v.scrollTrigger || has(v.scrollTrigger.trigger));
+  for (const k of ["from", "to"]) { const f = gsap[k].bind(gsap); gsap[k] = (t, v) => (ok(t, v) ? f(t, v) : null); }
+  { const f = gsap.fromTo.bind(gsap); gsap.fromTo = (t, a, b) => (ok(t, b) ? f(t, a, b) : null); }
   const desktop = matchMedia("(min-width: 821px)").matches;
 
   // ---------- Accueil ----------
@@ -33,7 +38,7 @@
   });
 
   // profondeur à la souris
-  if (desktop) {
+  if (desktop && hero) {
     const layers = [[oval, 22], ...badges.map((b, i) => [b, 34 + i * 8])];
     const movers = layers.map(([el, d]) => [gsap.quickTo(el, "x", { duration: 0.8, ease: "power3" }), d]);
     hero.addEventListener("pointermove", e => {

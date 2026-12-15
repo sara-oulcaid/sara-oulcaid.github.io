@@ -540,20 +540,63 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #s-formation .fsnap{width:64%!important}
 }
 </style>
+<style>
+/* site en pages séparées : chaque fichier n'affiche que sa rubrique */
+body[data-page] .part,body[data-page] .marquee{display:none!important}
+body[data-page="index"] #accueil,body[data-page="index"] #s-explore,
+body[data-page="projets"] #s-projets,body[data-page="projets"] .marquee:not(.alt),
+body[data-page="stages"] #s-stages,
+body[data-page="competences"] #s-competences,body[data-page="competences"] .marquee.alt,
+body[data-page="formation"] #s-formation,
+body[data-page="engagements"] #s-engagements,
+body[data-page="cv"] #cv,
+body[data-page="contact"] #s-contact{display:block!important}
+body[data-page] .topbar{transform:none!important}
+body[data-page] .topbar nav a.cur{border-bottom-color:currentColor}
+body[data-page]:not([data-page="index"]) .part{padding-top:56px!important;animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
+body[data-page="index"] #accueil{padding-top:56px}
+body[data-page] #accueil .nav a:not(.pill){display:none}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}}
+/* moins de grands vides */
+#s-formation svg{max-width:720px;margin:0 auto}
+#s-stages .art svg{max-width:380px}
+#s-stages .st{margin-top:40px}
+/* accueil : accès rapide aux pages */
+#s-explore .w{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
+#s-explore h2{font:700 clamp(26px,3vw,36px)/1.1 IS;letter-spacing:-.02em;margin:0 0 22px}
+.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xcard{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);color:#2B2523;text-decoration:none;transition:background .2s,transform .2s}
+.xcard:hover{background:#fff;transform:translateY(-2px)}
+.xcard:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
+.xcard img,.xcard .ic{width:76px;height:76px;flex:none;border-radius:12px;object-fit:cover;background:#E3E1DD}
+.xcard .ic{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.xcard .ic i{border-radius:5px}
+.xcard span{min-width:0}
+.xcard b{display:block;font:700 17px/1.2 IS}
+.xcard small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:#7A736F}
+@media (max-width:900px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ #s-explore .w{padding:28px 16px 48px}.xgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .xcard img,.xcard .ic{width:64px;height:64px}
+ body[data-page="index"] #accueil{padding-top:62px}
+ body[data-page]:not([data-page="index"]) .part{padding-top:78px!important}
+}
+@media (prefers-reduced-motion:reduce){body[data-page] .part{animation:none!important}.xcard{transition:none}}
+</style>
 </head>
-<body>
-<a class="skip" href="#projets">Aller au contenu</a>
+<body data-page="index">
+<a class="skip" href="projets.html">Aller au contenu</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="topbar" id="topbar" aria-label="Navigation">
- <a href="#accueil" class="brand"><img src="img/sara_rond.png" alt="" width="30" height="30"><b>Sara Oulcaid</b></a>
+ <a href="index.html" class="brand"><img src="img/sara_rond.png" alt="" width="30" height="30"><b>Sara Oulcaid</b></a>
  <nav>
-  <a href="#projets">Projets</a>
-  <a class="opt" href="#stages">Stages</a>
-  <a class="opt" href="#competences">Compétences</a>
-  <a class="opt" href="#formation">Formation</a>
-  <a class="opt" href="#engagements">Engagements</a>
-  <a href="#cv">CV</a>
-  <a href="#contact">Contact</a>
+  <a href="projets.html">Projets</a>
+  <a class="opt" href="stages.html">Stages</a>
+  <a class="opt" href="competences.html">Compétences</a>
+  <a class="opt" href="formation.html">Formation</a>
+  <a class="opt" href="engagements.html">Engagements</a>
+  <a href="cv.html">CV</a>
+  <a href="contact.html">Contact</a>
  </nav>
  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -561,7 +604,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="stage">
  <header>
   <div class="me"><img src="img/sara_rond.png" alt="Photo de Sara Oulcaid" width="80" height="80"><div class="id"><h1 style="font:inherit;margin:0"><b>Sara Oulcaid</b></h1><span>Data &amp; business · Génie Industriel</span></div></div>
-  <nav class="nav"><a href="#projets">Projets</a><a href="#stages">Stages</a><a href="#cv">CV</a><a class="pill" href="#contact"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
+  <nav class="nav"><a href="projets.html">Projets</a><a href="stages.html">Stages</a><a href="cv.html">CV</a><a class="pill" href="contact.html"><i></i>Disponible pour un PFE · fév. 2027</a></nav>
  </header>
  <div class="center">
   <div class="ghost" aria-hidden="true"><span>Sara</span><span>Oulcaid</span></div>
@@ -575,7 +618,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   <div class="pitch">
    <p class="who">Élève-ingénieure en Génie Industriel, option Business &amp; Data Management, à l'ESITH</p>
    <p class="seek">Je cherche un stage de fin d'études de 6 mois, dès février 2027, au croisement de l'industrie, du business et de la data.</p>
-   <div class="cta"><a class="go" href="#projets">Voir mes projets</a><a class="dl" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener">Télécharger le CV</a></div>
+   <div class="cta"><a class="go" href="projets.html">Voir mes projets</a><a class="dl" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener">Télécharger le CV</a></div>
   </div>
   <div class="stats">
    <div class="stat"><strong>2</strong>stages en<br>entreprise</div>
@@ -585,568 +628,20 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  </footer>
 </div>
 </div>
-<div id="s-projets" class="part">
-<section class="w" id="projets">
- <h2>Projets</h2>
- <p class="intro">Chaque projet part d'une question concrète. Le code et les données sont publics sur GitHub.</p>
- <div class="filters" role="group" aria-label="Filtrer les projets">
-  <button type="button" data-f="all" aria-pressed="true">Tous</button>
-  <button type="button" data-f="ind" aria-pressed="false">Industrie</button>
-  <button type="button" data-f="biz" aria-pressed="false">Business &amp; data client</button>
+<div id="s-explore" class="part"><section class="w" aria-labelledby="xt">
+ <h2 id="xt">Mon parcours en un coup d'œil</h2>
+ <div class="xgrid">
+  <a class="xcard" href="projets.html"><img loading="lazy" src="img/p_bimo_pbi.png" alt=""><span><b>Projets</b><small>Études de marché, data et outils</small></span></a>
+  <a class="xcard" href="stages.html"><img loading="lazy" src="img/mafoder_zone.jpg" alt=""><span><b>Stages</b><small>MAFODER Fonderie et SRM Casablanca-Settat</small></span></a>
+  <a class="xcard" href="competences.html"><span class="ic" aria-hidden="true"><i style="background:#4E9A7A"></i><i style="background:#6E8FD0"></i><i style="background:#8B7BC4"></i><i style="background:#C9935A"></i></span><span><b>Compétences</b><small>Industrie, business, data et outils</small></span></a>
+  <a class="xcard" href="formation.html"><img loading="lazy" src="img/errazi.jpg" alt=""><span><b>Formation</b><small>Classes préparatoires, puis Génie Industriel</small></span></a>
+  <a class="xcard" href="engagements.html"><img loading="lazy" src="img/alphabet.jpg" alt="" style="object-position:75% 40%"><span><b>Engagements</b><small>Caravanes, Comité Sportif, projets citoyens</small></span></a>
+  <a class="xcard" href="cv.html"><img loading="lazy" src="cv/CV_Sara_Oulcaid.jpg" alt="" style="object-position:top"><span><b>CV</b><small>À consulter ou à télécharger</small></span></a>
  </div>
-
- <p class="swipe" hidden>Faites glisser pour voir les autres projets →</p>
- <div class="grid">
-  <article class="p" data-c="biz">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/></svg>
-    <img loading="lazy" decoding="async" class="cut" src="img/bimo_hero_trio.png" alt="La gamme Bimo Hero conçue pendant le projet">
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/p_bimo_pbi.png" alt="Page Enquête du tableau de bord Power BI BIMO"><span>Power BI</span></figure>
-   </div>
-   <p class="k" style="color:var(--biz)">Étude de marché · projet académique</p>
-   <h3>BIMO : pourquoi des parents achètent peu</h3>
-   <p>Segmentation des clients en 4 buyer personas, enquête consommateurs et commentaires YouTube, puis conception du produit Bimo Hero.</p>
-   <p class="res"><b>Frein santé cité 4,9 fois plus que le prix</b></p>
-   <p class="tools">ACP, K-Means, khi², ANOVA, régression logistique, NLP, Power BI</p>
-   <a href="https://github.com/sara-oulcaid/bimo-segmentation-clients" target="_blank" rel="noopener" style="color:var(--biz)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="biz">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(14 40)"><rect width="70" height="50" rx="9" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><path d="M7 9 L35 30 L63 9" fill="none" stroke="#C9C2B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="60" width="52" height="40" rx="8" fill="#6E8FD0"/><text x="35" y="86" text-anchor="middle" font-family="IS" font-weight="700" font-size="16" fill="#fff">A</text></g>
-     <g transform="translate(96 40)"><rect width="70" height="50" rx="9" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><path d="M7 9 L35 30 L63 9" fill="none" stroke="#C9C2B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="60" width="52" height="40" rx="8" fill="#A9D2BE"/><text x="35" y="86" text-anchor="middle" font-family="IS" font-weight="700" font-size="16" fill="#fff">B</text></g>
-     <text x="90" y="166" text-anchor="middle" font-family="IS" font-weight="700" font-size="13" fill="#7A736F">vs</text>
-    </svg>
-    <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/p_atlas.png" alt="Tableau de bord Power BI de Maison Atlas"><span>Power BI</span></figure>
-   </div>
-   <p class="k" style="color:var(--biz)">Marketing CRM · projet d'équipe</p>
-   <h3>Maison Atlas : la campagne a-t-elle marché ?</h3>
-   <p>Test A/B avec groupe témoin sur des clients inactifs, pour savoir quelle offre relancer, et auprès de qui.</p>
-   <p class="res"><b>Environ +526 000 MAD par an</b> avec l'offre retenue</p>
-   <p class="tools">Python, statsmodels, RFM, Power BI</p>
-   <a href="https://github.com/sara-oulcaid/maison-atlas-test-ab" target="_blank" rel="noopener" style="color:var(--biz)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="biz">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(22 66)"><rect width="62" height="78" rx="10" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><circle cx="31" cy="27" r="12" fill="#F2C7B5"/><rect x="12" y="48" width="38" height="6" rx="3" fill="#E4DCD2"/></g>
-     <g transform="translate(40 56)" opacity=".55"><rect width="62" height="78" rx="10" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><circle cx="31" cy="27" r="12" fill="#F2C7B5"/></g>
-     <path d="M116 104 L146 104" stroke="#6E8FD0" stroke-width="4" stroke-linecap="round"/><path d="M137 95 L148 104 L137 113" fill="none" stroke="#6E8FD0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-     <g transform="translate(160 54)">
-      <path d="M28 92 Q0 92 2 68 Q4 48 26 48 Q30 20 60 20 Q86 20 94 42 Q122 40 126 66 Q128 92 102 92Z" fill="#DDEBFB" stroke="#7FB1E8" stroke-width="2.5"/>
-      <rect x="40" y="46" width="48" height="36" rx="7" fill="#fff" stroke="#BFD6F2" stroke-width="2"/><circle cx="64" cy="58" r="7" fill="#F2C7B5"/><rect x="52" y="70" width="24" height="4" rx="2" fill="#BFD6F2"/>
-      <circle cx="90" cy="40" r="10" fill="#4E9A7A"/><path d="M85 40 l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="64" y="112" text-anchor="middle" font-family="IS" font-weight="700" font-size="13" fill="#3D86D6">Salesforce</text>
-     </g>
-    </svg>
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/p_crm.png" alt="Fiches importées dans Salesforce"><span>Salesforce</span></figure>
-   </div>
-   <p class="k" style="color:var(--biz)">Données clients · projet personnel</p>
-   <h3>Qualité des données CRM</h3>
-   <p>Retrouver les doublons d'une base de 5 000 fiches clients avant de l'importer dans Salesforce.</p>
-   <p class="res"><b>99 % des doublons trouvés</b>, contre 31 % avec la règle exacte</p>
-   <p class="tools">Python, scikit-learn, Salesforce, Master Data Management</p>
-   <a href="https://github.com/sara-oulcaid/qualite-donnees-crm" target="_blank" rel="noopener" style="color:var(--biz)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="biz">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(64 30)"><rect width="172" height="124" rx="14" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><rect x="12" y="12" width="40" height="100" rx="6" fill="#F3F1EE"/><rect x="62" y="14" width="96" height="10" rx="4" fill="#2B2523" opacity=".8"/>
-     <g stroke="#C9C2B8" stroke-width="2"><line x1="70" y1="50" x2="150" y2="50"/><line x1="70" y1="80" x2="150" y2="80"/></g>
-     <line x1="104" y1="50" x2="144" y2="50" stroke="#6E8FD0" stroke-width="3"/><circle cx="124" cy="50" r="6" fill="#6E8FD0"/><line x1="92" y1="80" x2="128" y2="80" stroke="#4E9A7A" stroke-width="3"/><circle cx="110" cy="80" r="6" fill="#4E9A7A"/>
-     <rect x="62" y="96" width="60" height="12" rx="6" fill="#A9D2BE"/></g>
-    </svg>
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/app_copilot.png" alt="Capture de l'application Campaign Decision Copilot"><span>Application</span></figure>
-   </div>
-   <p class="k" style="color:var(--biz)">Aide à la décision · projet personnel</p>
-   <h3>Campaign Decision Copilot</h3>
-   <p>Une application qui dit si une campagne a vraiment marché, en choisissant la bonne méthode, et chiffre son gain sur la marge.</p>
-   <p class="res"><b>Validée sur une vraie campagne</b> de 64 000 clients</p>
-   <p class="tools">Python, Streamlit, test A/B, différence de différences, uplift</p>
-   <a href="https://github.com/sara-oulcaid/campaign-decision-copilot" target="_blank" rel="noopener" style="color:var(--biz)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="biz">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(70 36)"><rect width="160" height="116" rx="12" fill="#fff" stroke="#E4DCD2" stroke-width="2"/>
-      <rect x="16" y="18" width="20" height="16" rx="3" fill="#6E8FD0"/><rect x="40" y="18" width="20" height="16" rx="3" fill="#8DA7DB"/><rect x="64" y="18" width="20" height="16" rx="3" fill="#B0C2E8"/><rect x="88" y="18" width="20" height="16" rx="3" fill="#D3DDF3"/><rect x="112" y="18" width="20" height="16" rx="3" fill="#E7ECF8"/>
-      <rect x="16" y="40" width="20" height="16" rx="3" fill="#6E8FD0"/><rect x="40" y="40" width="20" height="16" rx="3" fill="#B0C2E8"/><rect x="64" y="40" width="20" height="16" rx="3" fill="#D3DDF3"/><rect x="88" y="40" width="20" height="16" rx="3" fill="#E7ECF8"/>
-      <rect x="16" y="62" width="20" height="16" rx="3" fill="#6E8FD0"/><rect x="40" y="62" width="20" height="16" rx="3" fill="#D3DDF3"/><rect x="64" y="62" width="20" height="16" rx="3" fill="#E7ECF8"/>
-      <rect x="16" y="84" width="20" height="16" rx="3" fill="#6E8FD0"/><rect x="40" y="84" width="20" height="16" rx="3" fill="#E7ECF8"/></g>
-    </svg>
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/p_valeur.png" alt="Tableau de bord Power BI de la valeur client"><span>Power BI</span></figure>
-   </div>
-   <p class="k" style="color:var(--biz)">Relation client · projet personnel</p>
-   <h3>Valeur client d'un e-commerçant</h3>
-   <p>Cohortes, segmentation RFM et valeur vie client sur deux ans de vraies transactions, pour savoir où mettre le budget de fidélisation.</p>
-   <p class="tools">Python, cohortes, RFM, CLV, Power BI</p>
-   <a href="https://github.com/sara-oulcaid/valeur-client-e-commerce" target="_blank" rel="noopener" style="color:var(--biz)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="ind">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(70 50)"><rect width="110" height="96" rx="12" fill="#E3D7C8"/><rect x="12" y="12" width="60" height="42" rx="6" fill="#fff"/><path d="M18 42 L30 32 L40 38 L54 22 L66 28" stroke="#4E9A7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="32" r="10" fill="#F1C97A"/><rect x="12" y="66" width="86" height="16" rx="5" fill="#CBB9A2"/></g>
-     <g transform="translate(200 76)"><path d="M20 0 L40 36 L0 36Z" fill="#F2B6B0"/><rect x="18" y="12" width="4" height="12" rx="2" fill="#fff"/><circle cx="20" cy="30" r="2.5" fill="#fff"/></g>
-    </svg>
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/p_maint.png" alt="Importance des mesures dans le modèle"><span>Modèle</span></figure>
-   </div>
-   <p class="k" style="color:var(--ind)">Maintenance industrielle · projet</p>
-   <h3>Maintenance prédictive d'une machine-outil</h3>
-   <p>Prévoir les pannes avant qu'elles arrivent, puis traduire le modèle en règles de maintenance utilisables.</p>
-   <p class="res"><b>86 % des pannes détectées</b></p>
-   <p class="tools">ACP, SPSS, Random Forest, Python</p>
-   <a href="https://github.com/sara-oulcaid/maintenance-predictive-ai4i" target="_blank" rel="noopener" style="color:var(--ind)">Voir le projet</a>
-  </article>
-
-  <article class="p" data-c="ind">
-   <div class="vis split">
-    <svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="180" rx="120" ry="9" fill="#000" opacity=".06"/>
-     <g transform="translate(64 66)"><rect width="56" height="44" rx="6" fill="#E8C9A0"/><rect x="0" y="48" width="56" height="44" rx="6" fill="#F0D7B4"/><rect x="60" y="48" width="56" height="44" rx="6" fill="#E8C9A0"/></g>
-     <g transform="translate(190 46)"><rect width="56" height="110" rx="10" fill="#fff" stroke="#E4DCD2" stroke-width="2"/><path d="M10 88 L22 66 L32 72 L46 40" stroke="#4E9A7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 40 L46 26" stroke="#4E9A7A" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round"/></g>
-    </svg>
-       <figure class="snap" style="right:0;top:22px;width:46%;height:128px;transform:rotate(3deg)"><img loading="lazy" decoding="async" src="img/app_supply.png" alt="Capture de l'application Copilote IA Supply Chain"><span>Application</span></figure>
-   </div>
-   <p class="k" style="color:var(--ind)">Supply chain · projet personnel</p>
-   <h3>Copilote IA Supply Chain</h3>
-   <p>Une application d'aide à la planification pour une entreprise textile : prévision de la demande, stocks, classification ABC, fournisseurs.</p>
-   <p class="tools">Python, Prophet, Streamlit, PostgreSQL</p>
-   <a href="https://github.com/sara-oulcaid/copilote-ia-supply-chain" target="_blank" rel="noopener" style="color:var(--ind)">Voir le projet</a>
-  </article>
- </div>
- <div class="nav"><button type="button" class="prev" aria-label="Projets précédents">←</button><span class="dots" aria-hidden="true"></span><button type="button" class="next" aria-label="Projets suivants">→</button></div>
-</section>
-
-</div>
-<div class="marquee" aria-hidden="true"><div class="track"><span>Lean et amélioration continue <i></i> Gestion de production <i class="g"></i> Maintenance <i class="o"></i> Logistique et supply chain <i></i> Études de marché <i class="g"></i> Marketing stratégique et opérationnel <i class="o"></i> Commerce international <i></i> Analyse statistique <i class="g"></i> Machine learning <i class="o"></i> Business intelligence <i></i> CRM et ERP <i class="g"></i> Power BI <i class="o"></i> Power Query <i></i> Excel <i class="g"></i> SQL <i class="o"></i> Python <i></i> RStudio <i class="g"></i> SPSS <i class="o"></i> Minitab <i></i> KNIME <i class="g"></i> CATIA <i class="o"></i> Odoo <i></i> n8n <i class="g"></i> Power Automate <i class="o"></i></span><span>Lean et amélioration continue <i></i> Gestion de production <i class="g"></i> Maintenance <i class="o"></i> Logistique et supply chain <i></i> Études de marché <i class="g"></i> Marketing stratégique et opérationnel <i class="o"></i> Commerce international <i></i> Analyse statistique <i class="g"></i> Machine learning <i class="o"></i> Business intelligence <i></i> CRM et ERP <i class="g"></i> Power BI <i class="o"></i> Power Query <i></i> Excel <i class="g"></i> SQL <i class="o"></i> Python <i></i> RStudio <i class="g"></i> SPSS <i class="o"></i> Minitab <i></i> KNIME <i class="g"></i> CATIA <i class="o"></i> Odoo <i></i> n8n <i class="g"></i> Power Automate <i class="o"></i></span></div></div>
-
-<div id="s-stages" class="part">
-<section class="w" id="stages">
- <h2>Stages</h2>
- <p class="intro">Deux stages, deux terrains : l'atelier d'une fonderie, puis le reporting d'un grand opérateur de services.</p>
-
- <div class="st">
-  <div class="art">
-   <svg viewBox="0 0 460 330" aria-hidden="true">
-    <defs>
-     <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#EFE3D2"/></linearGradient>
-     <linearGradient id="fork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1C97A"/><stop offset="1" stop-color="#E0AE52"/></linearGradient>
-    </defs>
-    <ellipse cx="230" cy="300" rx="210" ry="14" fill="#000" opacity=".06"/>
-    <!-- hangar -->
-    <path d="M30 120 Q230 40 430 120 L430 296 L30 296Z" fill="url(#fw)"/>
-    <path d="M30 120 Q230 40 430 120" fill="none" stroke="#D8C7AE" stroke-width="6"/>
-    <rect x="300" y="170" width="110" height="126" rx="8" fill="#E3D3BC"/>
-    <g stroke="#D2BFA4" stroke-width="2"><line x1="300" y1="200" x2="410" y2="200"/><line x1="300" y1="230" x2="410" y2="230"/><line x1="300" y1="260" x2="410" y2="260"/></g>
-    <!-- floor marking -->
-    <path d="M40 286 L290 286" stroke="#F1C97A" stroke-width="5" stroke-dasharray="16 10"/>
-    <!-- racks with coded pallets -->
-    <g transform="translate(56 150)">
-     <rect x="0" y="0" width="8" height="130" fill="#B9A58A"/><rect x="120" y="0" width="8" height="130" fill="#B9A58A"/>
-     <rect x="0" y="62" width="128" height="6" fill="#B9A58A"/><rect x="0" y="124" width="128" height="6" fill="#B9A58A"/>
-     <rect x="14" y="30" width="44" height="32" rx="4" fill="#9FC3D9"/><rect x="66" y="30" width="44" height="32" rx="4" fill="#A9D2BE"/>
-     <rect x="14" y="92" width="44" height="32" rx="4" fill="#E8C9A0"/><rect x="66" y="92" width="44" height="32" rx="4" fill="#9FC3D9"/>
-     <g font-family="IS" font-weight="700" font-size="11" fill="#fff"><text x="36" y="51" text-anchor="middle">A1</text><text x="88" y="51" text-anchor="middle">A2</text><text x="36" y="113" text-anchor="middle">B1</text><text x="88" y="113" text-anchor="middle">B2</text></g>
-    </g>
-    <!-- forklift -->
-    <g class="mv-fork"><g transform="translate(206 214)">
-     <rect x="0" y="22" width="62" height="40" rx="10" fill="url(#fork)"/>
-     <path d="M14 22 L18 0 L48 0 L52 22" fill="none" stroke="#5A4A46" stroke-width="4" stroke-linejoin="round"/>
-     <rect x="62" y="-8" width="6" height="72" fill="#5A4A46"/>
-     <rect x="66" y="56" width="30" height="5" rx="2" fill="#5A4A46"/>
-     <rect x="70" y="30" width="28" height="26" rx="4" fill="#C9935A"/>
-     <circle cx="14" cy="66" r="10" fill="#3A2E2C"/><circle cx="50" cy="66" r="10" fill="#3A2E2C"/>
-    </g></g>
-    <!-- avatar -->
-    <image href="img/avatar2.svg" x="352" y="210" width="72" height="90"/>
-   </svg>
-   <figure class="snap slide r"><img loading="lazy" decoding="async" src="img/mafoder_garde.jpg" alt="Page de garde de la soutenance du stage chez MAFODER Fonderie"><figcaption>La soutenance du stage</figcaption></figure>
-  </div>
-  <div>
-   <p class="when" style="color:var(--warm)">Juillet 2025 · Casablanca</p>
-   <h3>Optimisation des flux d'expédition</h3>
-   <p class="org"><img loading="lazy" decoding="async" src="img/logo_mafoder.png" alt="MAFODER Fonderie" style="height:34px"></p>
-   <ul class="steps">
-    <li><i style="background:var(--warm)">1</i><span><b>Diagnostic terrain :</b> analyse des flux d'une zone d'expédition qui bloquait 19 % de la production du semestre.</span></li>
-    <li><i style="background:var(--warm)">2</i><span><b>Réaménagement Lean :</b> nouveau plan d'implantation, circulation des chariots, stockage codifié, marquage au sol.</span></li>
-    <li><i style="background:var(--warm)">3</i><span><b>Gains attendus :</b> plus de palettes stockées, temps de recherche et de chargement réduits, sécurité renforcée.</span></li>
-   </ul>
-  </div>
- </div>
-
- <div class="st rev">
-  <div class="art">
-   <svg viewBox="0 0 460 330" aria-hidden="true">
-    <defs>
-     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5FA"/></linearGradient>
-    </defs>
-    <ellipse cx="230" cy="302" rx="200" ry="13" fill="#000" opacity=".06"/>
-    <!-- desk -->
-    <rect x="40" y="244" width="380" height="14" rx="6" fill="#D9B98C"/>
-    <rect x="70" y="258" width="10" height="44" fill="#C9A77A"/><rect x="380" y="258" width="10" height="44" fill="#C9A77A"/>
-    <!-- monitor -->
-    <rect x="96" y="40" width="268" height="176" rx="14" fill="#3A2E2C"/>
-    <rect x="106" y="50" width="248" height="156" rx="8" fill="url(#scr)"/>
-    <rect x="218" y="216" width="24" height="22" fill="#3A2E2C"/><rect x="190" y="236" width="80" height="8" rx="4" fill="#3A2E2C"/>
-    <!-- dashboard -->
-    <rect x="116" y="60" width="228" height="14" rx="4" fill="#F2C94C" opacity=".9"/>
-    <g fill="#fff" stroke="#E3E7F0"><rect x="116" y="82" width="52" height="30" rx="5"/><rect x="174" y="82" width="52" height="30" rx="5"/><rect x="232" y="82" width="52" height="30" rx="5"/><rect x="290" y="82" width="54" height="30" rx="5"/></g>
-    <g fill="#6E8FD0"><rect x="122" y="96" width="30" height="6" rx="3"/><rect x="180" y="96" width="24" height="6" rx="3"/><rect x="238" y="96" width="34" height="6" rx="3"/><rect x="296" y="96" width="28" height="6" rx="3"/></g>
-    <rect x="116" y="120" width="140" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
-    <path class="mv-line" pathLength="1" d="M126 184 L150 160 L172 170 L196 140 L220 150 L246 130" stroke="#6E8FD0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="262" y="120" width="82" height="78" rx="6" fill="#fff" stroke="#E3E7F0"/>
-    <g fill="#F2C94C"><rect x="274" y="170" width="12" height="20" rx="2"/><rect x="292" y="152" width="12" height="38" rx="2"/><rect x="310" y="140" width="12" height="50" rx="2"/></g>
-    <!-- excel/sap sources -->
-    <g transform="translate(40 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-    <g transform="translate(378 168)"><rect width="44" height="54" rx="6" fill="#A9D2BE"/><path d="M12 18 L32 38 M32 18 L12 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-    <path d="M86 196 Q100 196 104 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <path d="M376 196 Q362 196 358 184" fill="none" stroke="#C9C2B8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
-    <image href="img/avatar2.svg" x="10" y="226" width="60" height="75"/>
-   </svg>
-   <figure class="snap slide"><img loading="lazy" decoding="async" src="img/srm_garde.jpg" alt="Page de garde de la soutenance du stage à la SRM Casablanca-Settat"><figcaption>La soutenance du stage</figcaption></figure>
-  </div>
-  <div>
-   <p class="when" style="color:var(--biz)">Août – septembre 2026 · Casablanca</p>
-   <h3>Digitalisation du reporting de performance</h3>
-   <p class="org"><img loading="lazy" decoding="async" src="img/logo_srm.png" alt="Logo SRM Casablanca-Settat" style="height:40px">SRM Casablanca-Settat, Société Régionale Multiservices</p>
-   <ul class="steps">
-    <li><i style="background:var(--biz)">1</i><span><b>Analyse et besoins :</b> étude du reporting de 10 entités et de 13 fichiers Excel ; référentiel de 172 lignes codifié en 215 indicateurs.</span></li>
-    <li><i style="background:var(--biz)">2</i><span><b>Conception de l'outil :</b> tableau de bord Power BI de 8 pages (Power Query, modèle en étoile, DAX) ; 25 anomalies des sources détectées et traitées.</span></li>
-    <li><i style="background:var(--biz)">3</i><span><b>Automatisation :</b> 90 indicateurs automatisés, actualisés en un clic ; création de flux d’automatisation sous Power Automate.</span></li>
-   </ul>
-  </div>
- </div>
-</section>
-</div>
-<div id="s-competences" class="part">
-<section class="w" id="competences">
- <h2>Compétences</h2>
- <p class="intro">Ce que j'ai appris à l'ESITH et mis en pratique en stage et en projet.</p>
-
- <div class="grid">
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D2BE"/><stop offset="1" stop-color="#7DB89A"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <path d="M75 30 l8 2 3 9 9 4 8-4 6 6-4 8 4 9 9 3 2 8-2 8-9 3-4 9 4 8-6 6-8-4-9 4-3 9-8 2-8-2-3-9-9-4-8 4-6-6 4-8-4-9-9-3-2-8 2-8 9-3 4-9-4-8 6-6 8 4 9-4 3-9z" fill="url(#g1)" transform="translate(0 -4) scale(1)"/>
-    <circle cx="75" cy="68" r="17" fill="#EEF6F1"/>
-    <rect x="98" y="88" width="30" height="24" rx="5" fill="#E8C9A0"/><rect x="102" y="72" width="22" height="18" rx="4" fill="#F0D7B4"/>
-   </svg>
-   <h3>Industrie &amp; performance</h3><p class="sub">Génie Industriel</p>
-   <ul><li>Lean et amélioration continue</li><li>Gestion de production</li><li>Maintenance</li><li>Logistique et supply chain</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4E2"/><stop offset="1" stop-color="#6E8FD0"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="34" y="46" width="56" height="66" rx="10" fill="url(#g2)"/>
-    <path d="M48 48 Q62 22 76 48" stroke="#5576B8" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <rect x="78" y="60" width="44" height="52" rx="10" fill="#F2C7B5"/>
-    <path d="M90 62 Q100 44 110 62" stroke="#E2A891" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <circle cx="62" cy="78" r="9" fill="#fff" opacity=".9"/><path d="M50 100 Q62 88 74 100" fill="#fff" opacity=".9"/>
-   </svg>
-   <h3>Business &amp; marketing</h3><p class="sub">Comprendre le client</p>
-   <ul><li>Études de marché et consommateur</li><li>Marketing stratégique et opérationnel</li><li>Commerce international</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9ADE0"/><stop offset="1" stop-color="#8B7BC4"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="26" y="26" width="98" height="78" rx="14" fill="#fff"/>
-    <rect x="40" y="70" width="12" height="22" rx="3" fill="url(#g3)"/><rect x="58" y="56" width="12" height="36" rx="3" fill="url(#g3)"/><rect x="76" y="44" width="12" height="48" rx="3" fill="url(#g3)" opacity=".75"/>
-    <circle cx="106" cy="58" r="12" fill="#E7E2F5"/><path d="M106 58 L106 46 A12 12 0 0 1 117 62Z" fill="#8B7BC4"/>
-    <path d="M40 40 L60 48 L78 36 L96 42" stroke="#B9ADE0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-   </svg>
-   <h3>Data &amp; digital</h3><p class="sub">Faire parler les chiffres</p>
-   <ul><li>Analyse statistique</li><li>Machine learning</li><li>Business intelligence</li><li>CRM et ERP</li></ul>
-  </div>
-
-  <div class="sk">
-   <svg viewBox="0 0 150 130" aria-hidden="true">
-    <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BC8E"/><stop offset="1" stop-color="#C9935A"/></linearGradient></defs>
-    <ellipse cx="75" cy="118" rx="52" ry="7" fill="#000" opacity=".06"/>
-    <rect x="30" y="34" width="90" height="60" rx="10" fill="#3A2E2C"/>
-    <rect x="36" y="40" width="78" height="48" rx="6" fill="#F7F4EF"/>
-    <path d="M48 52 l8 6 -8 6 M62 66 h14" stroke="#C9935A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M22 98 L128 98 L120 108 L30 108Z" fill="url(#g4)"/>
-   </svg>
-   <h3>Outils</h3><p class="sub">Au quotidien</p>
-   <ul><li>Power BI, Power Query, Excel</li><li>SQL, Python, RStudio</li><li>SPSS, Minitab, KNIME</li><li>CATIA, Odoo</li><li>n8n, Power Automate</li></ul>
-  </div>
- </div>
-
- <div class="lang"><b>Langues</b><span><i></i>Arabe</span><span><i></i>Français</span><span><i></i>Anglais</span></div>
-</section>
-</div>
-<div class="marquee alt" aria-hidden="true"><div class="track"><span>Industrie <i class="g"></i> Business <i></i> Data <i class="o"></i> Industrie <i class="g"></i> Business <i></i> Data <i class="o"></i></span><span>Industrie <i class="g"></i> Business <i></i> Data <i class="o"></i> Industrie <i class="g"></i> Business <i></i> Data <i class="o"></i></span></div></div>
-
-<div id="s-formation" class="part">
-<section class="w" id="formation">
- <h2>Formation</h2>
- <p class="intro">Deux années de classes préparatoires, puis une école d'ingénieurs : la rigueur scientifique d'abord, l'entreprise ensuite.</p>
-
- <svg viewBox="0 0 1200 380" role="img" aria-label="Chemin du lycée Errazi à l'ESITH">
-  <defs>
-   <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EC"/><stop offset="1" stop-color="#F0E3D0"/></linearGradient>
-   <linearGradient id="roofP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A56C"/><stop offset="1" stop-color="#C9935A"/></linearGradient>
-   <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D65A63"/><stop offset="1" stop-color="#C8454F"/></linearGradient>
-   <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEEC"/></linearGradient>
-   <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EAF6"/><stop offset="1" stop-color="#C9D6EE"/></linearGradient>
-   <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D3BC"/><stop offset="1" stop-color="#7DB89A"/></linearGradient>
-  </defs>
-
-  <!-- LYCÉE / CPGE -->
-  <g transform="translate(170 60)">
-   <ellipse cx="150" cy="232" rx="185" ry="15" fill="#000" opacity=".06"/>
-   <path d="M20 96 L150 30 L280 96Z" fill="url(#roofP)"/>
-   <rect x="30" y="94" width="240" height="134" rx="12" fill="url(#stone)"/>
-   <circle cx="150" cy="70" r="16" fill="#FBF5EC"/><path d="M150 61 L150 70 L157 74" stroke="#C9935A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-   <g fill="#E9D6BC"><rect x="44" y="102" width="10" height="126" rx="3"/><rect x="246" y="102" width="10" height="126" rx="3"/></g>
-   <g fill="url(#win)"><rect x="70" y="118" width="40" height="38" rx="8"/><rect x="190" y="118" width="40" height="38" rx="8"/><rect x="70" y="172" width="40" height="38" rx="8"/><rect x="190" y="172" width="40" height="38" rx="8"/></g>
-   <path d="M128 228 L128 176 Q150 152 172 176 L172 228Z" fill="#C9935A"/>
-   <!-- books -->
-   <g transform="translate(-40 190)"><rect x="0" y="22" width="46" height="14" rx="3" fill="#BFD0F0"/><rect x="4" y="10" width="40" height="13" rx="3" fill="#F2C7B5"/><rect x="2" y="0" width="42" height="11" rx="3" fill="#C9E3D6"/></g>
-   <rect x="300" y="176" width="8" height="52" rx="4" fill="#C8A98A"/><circle cx="304" cy="166" r="24" fill="url(#leaf)"/>
-  </g>
-
-  <!-- ESITH -->
-  <g transform="translate(730 30)">
-   <ellipse cx="170" cy="262" rx="200" ry="15" fill="#000" opacity=".06"/>
-   <rect x="110" y="40" width="200" height="218" rx="12" fill="url(#white)"/>
-   <g fill="url(#win)">
-    <rect x="128" y="62" width="34" height="30" rx="6"/><rect x="176" y="62" width="34" height="30" rx="6"/><rect x="224" y="62" width="34" height="30" rx="6"/><rect x="272" y="62" width="26" height="30" rx="6"/>
-    <rect x="128" y="108" width="34" height="30" rx="6"/><rect x="176" y="108" width="34" height="30" rx="6"/><rect x="224" y="108" width="34" height="30" rx="6"/><rect x="272" y="108" width="26" height="30" rx="6"/>
-    <rect x="128" y="154" width="34" height="30" rx="6"/><rect x="176" y="154" width="34" height="30" rx="6"/><rect x="224" y="154" width="34" height="30" rx="6"/><rect x="272" y="154" width="26" height="30" rx="6"/>
-   </g>
-   <!-- red rounded tower -->
-   <path d="M20 90 Q20 60 60 56 L120 56 L120 258 L20 258Z" fill="url(#red)"/>
-   <g fill="#F7D9DB" opacity=".9"><rect x="40" y="86" width="22" height="26" rx="5"/><rect x="78" y="86" width="22" height="26" rx="5"/><rect x="40" y="132" width="22" height="26" rx="5"/><rect x="78" y="132" width="22" height="26" rx="5"/><rect x="40" y="178" width="22" height="26" rx="5"/><rect x="78" y="178" width="22" height="26" rx="5"/></g>
-   <!-- red frame accent -->
-   <rect x="250" y="40" width="60" height="218" rx="10" fill="none" stroke="#C8454F" stroke-width="8"/>
-   <rect x="168" y="204" width="60" height="54" rx="10" fill="#C8454F"/>
-   <rect x="150" y="14" width="120" height="34" rx="10" fill="#fff"/>
-   <text x="210" y="37" text-anchor="middle" font-family="IS" font-weight="700" font-size="17" fill="#2B2523">esith</text>
-   <ellipse cx="-4" cy="246" rx="26" ry="17" fill="url(#leaf)"/><ellipse cx="338" cy="248" rx="22" ry="15" fill="url(#leaf)"/>
-  </g>
-
-  <!-- path -->
-  <path d="M470 284 C560 330 640 330 700 300 C740 280 790 286 800 290" fill="none" stroke="#C9C2B8" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
-  <image href="img/avatar2.svg" x="600" y="236" width="64" height="80"/>
-  <text x="632" y="348" text-anchor="middle" font-family="IS" font-weight="700" font-size="13" fill="#7A736F">2021 → 2027</text>
- </svg>
-
- <div class="cols">
-  <div>
-   <p class="when" style="color:var(--prep)">2021 – 2023</p>
-   <figure class="fsnap fl"><img loading="lazy" decoding="async" src="img/errazi.jpg" alt="Le lycée technique Errazi à El Jadida"><figcaption>Le lycée Errazi, El Jadida</figcaption></figure>
-   <h3>Classes préparatoires, filière PSI</h3>
-   <p class="where">Lycée Technique Errazi, El Jadida</p>
-   <p>Deux années intensives après le bac pour préparer les concours des écoles d'ingénieurs. La filière <b>PSI (Physique et Sciences de l'Ingénieur)</b> mêle mathématiques, physique et sciences de l'ingénieur : mécanique, électricité, automatique.</p>
-   <div class="labels"><img loading="lazy" decoding="async" src="img/logo_cpge.png" alt="Logo des CPGE du Maroc"></div>
-   <p>Ce que j'en garde : la rigueur, la résistance à la charge de travail, et le réflexe de modéliser un problème avant de le résoudre.</p>
-   <p>La prépa se termine par le <b>TIPE</b> (Travail d'Initiative Personnelle Encadré) : un projet de recherche personnel, présenté à l'oral des concours.</p>
-   <div class="tipe"><p class="tl">Mon TIPE</p><h4>Un lanceur de balles pour l'entraînement des footballeurs</h4>
-    <p>Comment envoyer des ballons à un joueur dans une direction et à une vitesse contrôlées ? J'ai conçu le mécanisme (3 degrés de liberté), dimensionné les moteurs (95 W pour lancer à 140 km/h), choisi les capteurs pilotés par Arduino, puis réglé la vitesse des moteurs avec un correcteur PI modélisé sous MATLAB.</p>
-    <a class="tipe-link" href="docs/TIPE_Sara_Oulcaid_lanceur_de_balles.pdf" target="_blank" rel="noopener">Voir la présentation du TIPE</a></div>
-  </div>
-  <div>
-   <p class="when" style="color:var(--esith)">2024 – 2027</p>
-   <figure class="fsnap"><img loading="lazy" decoding="async" src="https://www.esith.ac.ma/wp-content/uploads/2022/06/1629990279156-scaled.jpeg" alt="Le bâtiment de l'ESITH à Casablanca" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>L'ESITH, Casablanca</figcaption></figure>
-   <h3>Cycle ingénieur, Génie Industriel</h3>
-   <p class="where">ESITH, École Supérieure des Industries du Textile et de l'Habillement, Casablanca</p>
-   <p>Une école d'ingénieurs d'État dont le cycle ingénieur en Génie Industriel est <b>accrédité par la CTI</b> (Commission des Titres d'Ingénieur, France) et porte le <b>label européen EUR-ACE</b> depuis 2023. Le <b>Génie Industriel</b> apprend à organiser la production, la logistique et la performance d'une entreprise.</p>
-   <div class="labels"><img loading="lazy" decoding="async" src="https://www.cti-commission.fr/wp-content/uploads/2016/01/cti-logo-rvb.png" alt="Logo de la CTI, Commission des Titres d'Ingénieur" referrerpolicy="no-referrer" onerror="this.remove()"><img loading="lazy" decoding="async" src="https://www.cti-commission.fr/wp-content/uploads/2017/07/logo_eurace_2.png" alt="Label EUR-ACE" referrerpolicy="no-referrer" onerror="this.remove()"></div>
-   <p>Mon option, <b>Business &amp; Data Management</b>, ajoute le côté client et décision : études de marché, marketing, CRM, analyse de données et business intelligence. C'est ce double regard, industrie et business, qui guide mes projets.</p>
-   <a class="prog" href="docs/Programme_ESITH_GI_BDM.pdf" target="_blank" rel="noopener">Voir le programme de la formation</a>
-  </div>
- </div>
-</section>
-</div>
-<div id="s-engagements" class="part">
-<section class="w" id="engagements">
- <h2>Hors des écrans</h2>
- <p class="intro">Organiser, rénover, peindre, inventer : ce qui m'occupe quand je ne suis pas devant des données.</p>
-
- <div class="story">
-  <div class="txt">
-   <p class="tag" style="color:var(--ind)">Club Jeunes Leaders Marocains · Caravanes humanitaires</p>
-   <h3>Les caravanes humanitaires, une école de terrain</h3>
-   <p>Avec le club Jeunes Leaders Marocains, je pars régulièrement en caravane humanitaire vers des villages éloignés, et je prends part aux actions de charité du club.</p>
-   <p>Sur place, rien ne se passe comme prévu. Il faut comprendre en quelques heures ce dont une école ou une famille a vraiment besoin, répartir le travail entre des bénévoles qui se connaissent à peine, faire beaucoup avec peu, et repartir en laissant quelque chose qui tient.</p>
-   <p>C'est là que j'ai appris ce qu'aucun cours ne m'avait enseigné : écouter avant d'agir, organiser sans imposer, et mesurer un travail à ce qu'il change pour les autres. Ce sont les réflexes que j'emporte dans chacun de mes projets.</p>
-  </div>
-  <div class="pile">
-   <figure class="ph" style="left:0;top:6%;width:37%;height:76%;transform:rotate(-3deg)"><img loading="lazy" decoding="async" src="img/alphabet.jpg" alt="Sara peint l'alphabet tifinagh et arabe sur le mur d'une salle de classe" style="object-position:88% 50%"><figcaption>La fresque en cours</figcaption></figure>
-   <figure class="ph" style="left:34%;top:14%;width:34%;height:70%;transform:rotate(2deg);z-index:2"><img loading="lazy" decoding="async" src="img/classe.jpg" alt="Salle de classe rénovée avec la calligraphie اقرأ"><figcaption>La classe après</figcaption></figure>
-   <figure class="ph" style="left:63%;top:0;width:35%;height:62%;transform:rotate(-1.5deg)"><img loading="lazy" decoding="async" src="img/jlm.jpg" alt="Bannière JLM ESITH devant l'école"><figcaption>L'école et l'équipe JLM</figcaption></figure>
-  </div>
- </div>
-
- <div class="story rev">
-  <div class="txt">
-   <p class="tag" style="color:var(--biz)">Comité Sportif ESITH · Conférence des Olympic Games</p>
-   <h3>Femmes et sport : bâtir des carrières, conquérir l'égalité</h3>
-   <p>Avec l'équipe du Comité Sportif, nous avons organisé cette conférence lors de la 14<sup>e</sup> édition des ESITH Olympic Games, pour parler de la place des femmes dans le sport et des carrières qu'il peut ouvrir.</p>
-   <p>Les intervenants ont partagé leur parcours avec les étudiants ; de mon côté, j'ai assuré la coordination avec eux, du programme jusqu'au jour J, et présenté la conférence.</p>
-  </div>
-  <div class="pile">
-   <figure class="ph" style="left:0;top:0;width:43%;height:100%;transform:rotate(-2deg);z-index:3"><img loading="lazy" decoding="async" src="img/podium.jpg" alt="Sara au pupitre de la conférence Femmes et sport" style="object-position:50% 40%"><figcaption>La conférence</figcaption></figure>
-   <figure class="ph" style="left:40%;top:2%;width:56%;height:48%;transform:rotate(2deg);z-index:2"><img loading="lazy" decoding="async" src="img/conf.jpg" alt="Sara avec les intervenants de la conférence" style="object-position:50% 40%"><figcaption>Avec les intervenants</figcaption></figure>
-   <figure class="ph" style="left:44%;top:50%;width:54%;height:46%;transform:rotate(-2.5deg)"><img loading="lazy" decoding="async" src="img/medailles.jpg" alt="Remise des médailles des ESITH Olympic Games" style="object-position:50% 45%"><figcaption>Remise des médailles</figcaption></figure>
-  </div>
- </div>
-
-
- <div class="story">
-  <div class="txt">
-   <p class="tag" style="color:#3E8E5E">Industrie et écologie</p>
-   <h3>Archibottle : la bouteille qui reste à flot</h3>
-   <p>Je crois que l'industrie doit prendre soin de la Terre : produire sans polluer, et laisser aux générations qui viennent une planète aussi belle que celle que nous avons reçue.</p>
-   <p>Une bouteille plastique qui finit en mer coule, échappe à toute collecte et pollue pendant des siècles. Ma proposition agit à la source, chez le fabricant : <b>ajouter un espace d'air dans l'emballage au moment de sa production</b>, au fond de la bouteille ou dans sa paroi.</p>
-   <p>Grâce à cet espace d'air, la bouteille reste à la surface : on peut la repérer, la ramasser et la recycler. Le nom le dit : <b>Archi</b> pour Archimède, dont la poussée la maintient à flot, et <b>bottle</b>, la bouteille.</p>
-   <p>Une maquette en bac d'eau salée l'a confirmé. Un petit changement sur la ligne de production, pour que nos déchets restent à portée de main au lieu de disparaître au fond de la mer.</p>
-  </div>
-  <div class="pile" style="height:auto;padding-bottom:70px">
-   <svg viewBox="0 0 520 430" role="img" aria-label="Archibottle flotte grâce à sa chambre d'air, une bouteille classique coule">
-    <defs>
-     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F2"/><stop offset="1" stop-color="#9FC4E0"/></linearGradient>
-     <linearGradient id="pet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F4FB"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBF5"/></linearGradient>
-     <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8EBD6"/><stop offset="1" stop-color="#9FD8B6"/></linearGradient>
-     <clipPath id="seaClip"><rect x="0" y="150" width="520" height="280" rx="26"/></clipPath>
-    </defs>
-    <!-- sea -->
-    <rect x="0" y="150" width="520" height="280" rx="26" fill="url(#sea)"/>
-    <path d="M0 160 Q32 146 65 160 T130 160 T195 160 T260 160 T325 160 T390 160 T455 160 T520 160 L520 176 L0 176Z" fill="#E4F0F8" opacity=".8"/>
-    <g clip-path="url(#seaClip)">
-     <path d="M0 400 Q90 380 180 396 T360 392 T520 398 L520 430 L0 430Z" fill="#E7D7BE"/>
-     <path d="M70 398 q6-26 0-44 M80 400 q10-20 4-36" stroke="#7DB89A" stroke-width="4" fill="none" stroke-linecap="round"/>
-     <path d="M450 396 q-6-24 2-40" stroke="#7DB89A" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- floating Archibottle (open, horizontal) -->
-    <g class="mv-bob">    <g transform="translate(108 132) rotate(-4)">
-     <path d="M0 26 Q0 6 20 6 L150 6 Q170 6 182 20 L198 26 L224 26 L224 46 L198 46 L182 52 Q170 66 150 66 L20 66 Q0 66 0 46Z" fill="url(#pet)" stroke="#9DBBD3" stroke-width="2.5" stroke-linejoin="round"/>
-     <path d="M3 26 Q3 9 20 9 L46 9 L46 63 L20 63 Q3 63 3 46Z" fill="url(#air)"/>
-     <line x1="46" y1="9" x2="46" y2="63" stroke="#6FB78F" stroke-width="2.5"/>
-     <ellipse cx="224" cy="36" rx="4" ry="10" fill="#E9F4FB" stroke="#9DBBD3" stroke-width="2"/>
-     <g stroke="#C9DCEA" stroke-width="2"><line x1="70" y1="10" x2="70" y2="62"/><line x1="140" y1="10" x2="140" y2="62"/></g>
-     <text x="25" y="41" text-anchor="middle" font-family="IS" font-weight="700" font-size="12" fill="#2F7A55">air</text>
-     <rect x="78" y="24" width="56" height="24" rx="6" fill="#fff" stroke="#BFD6E6"/>
-     <text x="106" y="40" text-anchor="middle" font-family="IS" font-weight="700" font-size="9.5" fill="#3E8E5E">ARCHIBOTTLE</text>
-    </g></g>
-    <text x="112" y="112" font-family="IS" font-weight="700" font-size="13" fill="#3E8E5E">Ouverte, elle flotte</text>
-
-    <!-- forces -->
-    <path d="M150 300 L150 214" stroke="#3E8E5E" stroke-width="4" stroke-linecap="round"/><path d="M140 226 L150 210 L160 226" fill="none" stroke="#3E8E5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="164" y="268" font-family="IS" font-weight="700" font-size="13" fill="#2F6E4B">Poussée d'Archimède</text>
-    <path d="M262 90 L262 128" stroke="#B0756A" stroke-width="3" stroke-linecap="round"/><path d="M254 118 L262 130 L270 118" fill="none" stroke="#B0756A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="272" y="100" font-family="IS" font-weight="500" font-size="12" fill="#8A5E55">poids</text>
-
-    <!-- sunk classic bottle (open, full of water) -->
-    <g transform="translate(320 350) rotate(16)">
-     <path d="M0 18 Q0 2 16 2 L100 2 Q114 2 122 12 L132 16 L150 16 L150 30 L132 30 L122 34 Q114 44 100 44 L16 44 Q0 44 0 28Z" fill="#B7D2E6" stroke="#8FAAC0" stroke-width="2" stroke-linejoin="round"/>
-     <ellipse cx="150" cy="23" rx="3" ry="7" fill="#B7D2E6" stroke="#8FAAC0" stroke-width="1.6"/>
-     <g fill="#fff" opacity=".7"><circle cx="40" cy="14" r="2.5"/><circle cx="70" cy="10" r="2"/><circle cx="96" cy="16" r="2.5"/></g>
-    </g>
-    <text x="400" y="318" text-anchor="middle" font-family="IS" font-size="12.5" fill="#4F6B80">Bouteille classique ouverte :</text><text x="400" y="334" text-anchor="middle" font-family="IS" font-size="12.5" fill="#4F6B80">l'eau entre, elle coule</text>
-
-    
-   </svg>
-   <figure class="ph" style="left:-4%;bottom:0;width:36%;height:200px;transform:rotate(-3deg);z-index:3"><img loading="lazy" decoding="async" src="img/ab_essai.jpg" alt="Essai en bac : la bouteille avec espace d'air reste en surface, la bouteille témoin descend"><figcaption>L'essai en bac d'eau salée</figcaption></figure>
-  </div>
- </div>
-
- <div class="more">
-  <h3>Et aussi</h3>
-  <p class="sub">D'autres engagements à l'ESITH et en dehors.</p>
-  <ul>
-   <li><i style="background:var(--biz)"></i><div><b>Forum Odyssée, forum entreprises de l'ESITH</b><span>Responsable : organisation et relations avec les entreprises partenaires.</span></div></li>
-   <li><i style="background:var(--biz)"></i><div><b>Comité Sportif ESITH</b><span>Responsable communication, puis conseillère pour le mandat 2026.</span></div></li>
-   <li><i style="background:#3E8E5E"></i><div><b>Club Jeunes Leaders Marocains</b><span>Membre : actions citoyennes et caravanes humanitaires.</span></div></li>
-   <li><i style="background:#C9935A"></i><div><b>La Goutte d'Or, AE SVT, Jeunes Reporters</b><span>Projets citoyens : environnement, sciences et engagement des jeunes.</span></div></li>
-  </ul>
- </div>
-
- <div class="likes" aria-label="Centres d'intérêt">
-  <div class="like"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="24" ry="4" fill="#000" opacity=".06"/><path d="M12 22 Q24 16 36 22 L36 58 Q24 52 12 58Z" fill="#BFD0F0"/><path d="M60 22 Q48 16 36 22 L36 58 Q48 52 60 58Z" fill="#DCE5F6"/><path d="M18 30h12M18 37h12M42 30h12M42 37h12" stroke="#9DB4E2" stroke-width="2" stroke-linecap="round"/></svg><span>Lecture</span></div>
-  <div class="like"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="24" ry="4" fill="#000" opacity=".06"/><path d="M36 12 C52 12 62 24 60 36 C58 46 48 44 44 48 C40 52 46 60 36 60 C22 60 10 48 12 34 C14 20 24 12 36 12Z" fill="#F6E7D6"/><circle cx="26" cy="28" r="5" fill="#E58E8E"/><circle cx="40" cy="22" r="5" fill="#6E8FD0"/><circle cx="52" cy="32" r="5" fill="#4E9A7A"/><circle cx="24" cy="44" r="5" fill="#E3B562"/></svg><span>Peinture libre</span></div>
-  <div class="like"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="24" ry="4" fill="#000" opacity=".06"/><path d="M22 44 L50 44 L46 62 L26 62Z" fill="#D9A56C"/><path d="M36 44 C36 32 30 24 20 22 C22 32 28 40 36 44Z" fill="#7DB89A"/><path d="M36 44 C36 30 42 20 54 18 C52 30 46 40 36 44Z" fill="#A8D3BC"/></svg><span>Jardinage</span></div>
-  <div class="like"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="26" ry="4" fill="#000" opacity=".06"/><path d="M6 60 L28 26 L40 42 L48 32 L66 60Z" fill="#A8BFA0"/><path d="M28 26 L34 34 L30 34 L26 30Z" fill="#fff"/><circle cx="54" cy="18" r="7" fill="#F1C97A"/></svg><span>Hiking</span></div>
-  <div class="like"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="24" ry="4" fill="#000" opacity=".06"/><path d="M36 58 C20 48 12 38 12 28 C12 20 18 14 25 14 C30 14 34 17 36 21 C38 17 42 14 47 14 C54 14 60 20 60 28 C60 38 52 48 36 58Z" fill="#F2B6B0"/></svg><span>Volontariat</span></div>
- </div>
-</section>
-</div>
-<section id="cv" class="part">
- <div class="cv-w">
-  <div class="cv-txt">
-   <h2>Mon CV</h2>
-   <p>Tout mon parcours sur une page : formation, stages, projets et outils. Vous pouvez le lire ici ou le télécharger en PDF.</p>
-   <div class="cv-act">
-    <a class="cv-btn" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le CV</a>
-    <a class="cv-link" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
-   </div>
-   <p class="cv-alt">Un sujet de stage à me proposer ? <a href="#contact">Écrivez-moi</a>.</p>
-  </div>
-  <div class="cv-paper">
-   <a id="cvDoc" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="cv/CV_Sara_Oulcaid.jpg" alt="Aperçu du CV de Sara Oulcaid" onerror="this.parentNode.remove();document.getElementById('cvEmpty').hidden=false"></a>
-   <div class="cv-empty" id="cvEmpty" hidden>
-    <img loading="lazy" decoding="async" src="img/avatar2.svg" alt="">
-    <p><b>Emplacement réservé au CV</b>Déposez le fichier <code>CV_Sara_Oulcaid.pdf</code> dans le dossier <code>cv/</code> du site : il s'affichera ici.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<div id="s-contact" class="part">
-<section class="w" id="contact">
- <div class="row">
-  <div class="art">
-   <svg viewBox="0 0 420 380" aria-hidden="true">
-    <defs><linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECE6"/></linearGradient></defs>
-    <path d="M60 150 C120 60 250 40 330 90" fill="none" stroke="#C9C2B8" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
-    <g transform="translate(316 62) rotate(18)">
-     <path d="M0 0 L58 22 L0 44 L10 22Z" fill="#DCE5F6"/><path d="M0 0 L58 22 L10 22Z" fill="#B9CBEE"/><path d="M10 22 L58 22 L14 34Z" fill="#9DB4E2"/>
-    </g>
-    <ellipse cx="210" cy="356" rx="120" ry="12" fill="#000" opacity=".06"/>
-    <image href="img/avatar2.svg" x="120" y="110" width="180" height="225"/>
-    <g transform="translate(270 250) rotate(-8)">
-     <rect x="0" y="0" width="96" height="66" rx="10" fill="url(#env)" stroke="#E4DCD2" stroke-width="2"/>
-     <path d="M6 8 L48 40 L90 8" fill="none" stroke="#C9C2B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-     <circle cx="80" cy="14" r="9" fill="#4E9A7A"/><path d="M76 14 l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-   </svg>
-  </div>
-
-  <div>
-   <h2>Restons en contact</h2>
-   <p class="lead">Un sujet de PFE à me proposer ? Laissez votre adresse e-mail et, si vous le souhaitez, quelques mots sur le sujet : je reviens vers vous rapidement.</p>
-   <form id="f" novalidate>
-    <div><label for="e">E-mail professionnel</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-    <div><label for="s">Votre sujet ou votre message (facultatif)</label><textarea id="s" name="sujet" rows="3" maxlength="1000" placeholder="Ex. : PFE en supply chain, 6 mois, Casablanca"></textarea></div>
-    <button type="submit">Être recontacté</button>
-    <p class="ok" id="ok" role="status">Merci ! Je reviens vers vous rapidement. Un e-mail de confirmation est en route.</p>
-    <p class="note">Votre adresse sert uniquement à vous recontacter.</p>
-   </form>
-   <div class="links">
-    <a href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le CV</a>
-    <a href="https://www.linkedin.com/in/sara-oulcaid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
-    <a href="https://github.com/sara-oulcaid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2B2523"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-    <a href="mailto:oulcaidsara23@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#C8454F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>oulcaidsara23@gmail.com</a>
-   </div>
-  </div>
- </div>
-</section>
-<footer><span>© 2026 Sara Oulcaid · Casablanca</span><span>Merci de votre visite</span></footer>
-
-</div>
+</section></div>
 <script>
 (()=>{
+if(!document.querySelector("#s-projets .grid"))return;
 const bs=document.querySelectorAll(".filters button"), ps=document.querySelectorAll(".p");
 bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));ps.forEach(p=>p.hidden=!(b.dataset.f==="all"||p.dataset.c===b.dataset.f));layout()}));
 const g=document.querySelector("#s-projets .grid"),nav=document.querySelector("#s-projets .nav"),pv=nav.querySelector(".prev"),nx=nav.querySelector(".next"),dt=nav.querySelector(".dots");
@@ -1165,6 +660,7 @@ layout();
 // Tant qu'elle est vide, le formulaire affiche seulement la confirmation.
 const BREVO_URL = "https://1a3a3ac0.sibforms.com/serve/MUIFAK_hmUuJptE25bo9qKPMcqbM8RFh0YpV1WX6SRdX3h73_9z4_6gupyh7g-5zxq6mZhiUZhQK3kZub37g5ehRRZqtmojI4pfpGIfHFJeknea6bEZuHI86kc-AZHdj5nKqic65DZCj4cUEaEgeZyJul3MgXSyCc7kBVBt4aLRaII1hr12V2Vlw9X1TmiCN6ewpIZtWe4J8n-a47g==";
 
+if (!document.getElementById("f")) return;
 const f = document.getElementById("f"), ok = document.getElementById("ok"), btn = f.querySelector("button");
 f.addEventListener("submit", async e => {
  e.preventDefault();
@@ -1203,7 +699,7 @@ f.addEventListener("submit", async e => {
 (()=>{
  // barre du haut : apparaît une fois l'accueil passé
  const bar=document.getElementById("topbar"),hero=document.getElementById("accueil");
- new IntersectionObserver(([e])=>bar.classList.toggle("on",!e.isIntersecting),{threshold:.15}).observe(hero);
+ if(hero)new IntersectionObserver(([e])=>bar.classList.toggle("on",!e.isIntersecting),{threshold:.15}).observe(hero);
  const links=[...bar.querySelectorAll("nav a")];
  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach((a,i)=>a.classList.toggle("cur",secs[i]===e.target))}),{rootMargin:"-45% 0px -50% 0px"});
@@ -1256,7 +752,8 @@ f.addEventListener("submit", async e => {
 
  // bouton retour en haut
  const top=document.querySelector(".totop"),hero=document.getElementById("accueil");
- new IntersectionObserver(([e])=>top.classList.toggle("on",!e.isIntersecting),{threshold:.1}).observe(hero);
+ if(hero)new IntersectionObserver(([e])=>top.classList.toggle("on",!e.isIntersecting),{threshold:.1}).observe(hero);
+ else addEventListener("scroll",()=>top.classList.toggle("on",scrollY>500),{passive:true});
  top.addEventListener("click",()=>scrollTo({top:0,behavior:calm?"auto":"smooth"}));
 
  // frise de formation

@@ -19,7 +19,6 @@ LINKS['href="#accueil"'] = 'href="index.html"'
 # blocs de contenu, dans l'ordre du fichier source, et la page qui garde chacun
 BLOCKS = [
     ('<div id="accueil" class="part">', "index"),
-    ('<div id="s-explore" class="part">', "index"),
     ('<div id="s-projets" class="part">', "projets"),
     ('<div class="marquee" aria-hidden="true">', "projets"),
     ('<div id="s-stages" class="part">', "stages"),

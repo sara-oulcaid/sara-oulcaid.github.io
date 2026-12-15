@@ -543,7 +543,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <style>
 /* site en pages séparées : chaque fichier n'affiche que sa rubrique */
 body[data-page] .part,body[data-page] .marquee{display:none!important}
-body[data-page="index"] #accueil,body[data-page="index"] #s-explore,
+body[data-page="index"] #accueil,
 body[data-page="projets"] #s-projets,body[data-page="projets"] .marquee:not(.alt),
 body[data-page="stages"] #s-stages,
 body[data-page="competences"] #s-competences,body[data-page="competences"] .marquee.alt,
@@ -556,32 +556,30 @@ body[data-page] .topbar nav a.cur{border-bottom-color:currentColor}
 body[data-page]:not([data-page="index"]) .part{padding-top:56px!important;animation:pgIn .5s cubic-bezier(.2,.8,.2,1) both}
 body[data-page="index"] #accueil{padding-top:56px}
 body[data-page] #accueil .nav a:not(.pill){display:none}
+body[data-page="index"] .topbar .brand{visibility:hidden}
+body[data-page="index"] .topbar{background:transparent;border-color:transparent;box-shadow:none}
 @keyframes pgIn{from{opacity:0;transform:translateY(14px)}}
 /* moins de grands vides */
 #s-formation svg{max-width:720px;margin:0 auto}
 #s-stages .art svg{max-width:380px}
 #s-stages .st{margin-top:40px}
-/* accueil : accès rapide aux pages */
-#s-explore .w{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
-#s-explore h2{font:700 clamp(26px,3vw,36px)/1.1 IS;letter-spacing:-.02em;margin:0 0 22px}
-.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.xcard{display:flex;align-items:center;gap:14px;min-width:0;padding:12px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);color:#2B2523;text-decoration:none;transition:background .2s,transform .2s}
-.xcard:hover{background:#fff;transform:translateY(-2px)}
-.xcard:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
-.xcard img,.xcard .ic{width:76px;height:76px;flex:none;border-radius:12px;object-fit:cover;background:#E3E1DD}
-.xcard .ic{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
-.xcard .ic i{border-radius:5px}
-.xcard span{min-width:0}
-.xcard b{display:block;font:700 17px/1.2 IS}
-.xcard small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:#7A736F}
-@media (max-width:900px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
- #s-explore .w{padding:28px 16px 48px}.xgrid{grid-template-columns:minmax(0,1fr);gap:10px}
- .xcard img,.xcard .ic{width:64px;height:64px}
  body[data-page="index"] #accueil{padding-top:62px}
  body[data-page]:not([data-page="index"]) .part{padding-top:78px!important}
 }
-@media (prefers-reduced-motion:reduce){body[data-page] .part{animation:none!important}.xcard{transition:none}}
+@media (prefers-reduced-motion:reduce){body[data-page] .part{animation:none!important}}
+</style>
+<style>
+/* téléphone : rubriques à plat, sans blocs, séparées par un simple filet */
+@media (max-width:760px){
+ #s-projets .grid>.p,#s-stages .st,#s-engagements .story,#s-competences .sk{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ #s-stages .st,#s-engagements .story{padding:0 0 26px!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+ #s-stages .st:last-of-type,#s-engagements .story:last-of-type{border-bottom:0!important}
+ #s-projets .grid>.p{padding:0!important}
+ #s-competences .sk{padding:6px 4px!important}
+ #accueil .stat{border:0!important;border-left:2px solid rgba(43,37,35,.15)!important;border-radius:0!important;padding:2px 0 2px 10px!important;background:transparent!important}
+ .part .mfold{background:transparent!important;padding:6px 0!important;text-decoration:underline;text-underline-offset:3px}
+}
 </style>
 </head>
 <body data-page="projets">

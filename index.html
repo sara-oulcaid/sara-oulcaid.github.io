@@ -7,10 +7,15 @@
 <meta name="description" content="Sara Oulcaid, élève-ingénieure en Génie Industriel, option Business & Data Management (ESITH). Stages, projets et CV.">
 <meta property="og:title" content="Sara Oulcaid · Industrie, business et data">
 <meta property="og:description" content="Élève-ingénieure ESITH, option Business & Data Management. Disponible pour un PFE dès février 2027.">
-<meta property="og:image" content="https://sara-oulcaid.vercel.app/img/sara_rond.png">
+<meta property="og:image" content="https://sara-oulcaid.vercel.app/img/og_linkedin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sara Oulcaid, élève-ingénieure en Génie Industriel, option Business &amp; Data Management">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Sara Oulcaid">
 <meta property="og:url" content="https://sara-oulcaid.vercel.app/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EEEEEC">
 <link rel="canonical" href="https://sara-oulcaid.vercel.app/">
 <link rel="icon" href="img/avatar2.svg" type="image/svg+xml">
@@ -538,30 +543,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 </style>
 <style>
-/* le site en pages : une rubrique à la fois, avec un passage doux entre les onglets */
-body.pages .view[hidden]{display:none!important}
-body.pages .topbar{transform:none!important;view-transition-name:topbar}
-body.pages #accueil{padding-top:58px}
-body.pages[data-view="accueil"] .topbar{background:transparent;border-color:transparent;box-shadow:none}
-body.pages[data-view="accueil"] .topbar .brand{visibility:hidden}
-body.pages #accueil .nav a:not(.pill){display:none}
-body.pages:not([data-view="accueil"])::before{content:"";display:block;height:56px}
-body.pages .topbar nav a.cur{border-bottom-color:currentColor}
-.pnav{display:flex;justify-content:space-between;gap:14px;max-width:1100px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
-.pnav a{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:48%;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);color:#2B2523;text-decoration:none;font:700 19px/1.2 IS,system-ui,sans-serif;transition:background .2s,transform .2s}
-.pnav a:hover{background:#fff;transform:translateY(-2px)}
-.pnav small{font:500 12.5px IS,system-ui,sans-serif;color:#8A827D}
-.pnav .nx{margin-left:auto;text-align:right}
-.pnav .pv small::before{content:"← "}
-.pnav .nx small::after{content:" →"}
-.pnav a:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
-::view-transition-old(root){animation:vtOut .26s ease both}
-::view-transition-new(root){animation:vtIn .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vtOut{to{opacity:0;transform:translateY(-12px)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(22px)}}
-.vt-in{animation:vtIn .5s cubic-bezier(.2,.8,.2,1) both}
-@media (max-width:760px){.pnav a{font-size:16px;padding:12px 14px}body.pages #accueil{padding-top:62px}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),.vt-in{animation:none}}
+/* repères de lecture : sommaire latéral sur grand écran, ancres sous la barre fixe */
+#accueil,.part section[id]{scroll-margin-top:64px}
+.toc{position:fixed;right:22px;top:50%;z-index:40;display:flex;flex-direction:column;gap:6px;transform:translate(16px,-50%);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toc.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.toc a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 0;color:#2B2523;text-decoration:none;font:500 13px IS,system-ui,sans-serif}
+.toc a span{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:rgba(247,246,243,.95);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.toc a i{width:8px;height:8px;border-radius:50%;background:rgba(43,37,35,.22);transition:background .2s,transform .2s}
+.toc a:hover span,.toc a:focus-visible span,.toc a.cur span{opacity:1;transform:none}
+.toc a.cur i{background:#2B2523;transform:scale(1.35)}
+.toc a:focus-visible{outline:none}.toc a:focus-visible i{outline:2px solid #2B2523;outline-offset:3px}
+@media (max-width:1099px){.toc{display:none}}
+@media (prefers-reduced-motion:reduce){.toc,.toc a span,.toc a i{transition:none}}
 </style>
 </head>
 <body>
@@ -1299,62 +1292,16 @@ f.addEventListener("submit", async e => {
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/motion.js"></script>
+<nav class="toc" aria-label="Sommaire">
+ <a href="#accueil"><span>Accueil</span><i></i></a><a href="#projets"><span>Projets</span><i></i></a><a href="#stages"><span>Stages</span><i></i></a><a href="#competences"><span>Compétences</span><i></i></a><a href="#formation"><span>Formation</span><i></i></a><a href="#engagements"><span>Engagements</span><i></i></a><a href="#cv"><span>CV</span><i></i></a><a href="#contact"><span>Contact</span><i></i></a>
+</nav>
 <script>
 (()=>{
- // une rubrique par page : on passe d'un onglet à l'autre au lieu de tout dérouler
- const $=q=>document.querySelector(q);
- const V=[
-  ["accueil","Accueil",["#accueil"]],
-  ["projets","Projets",["#s-projets",".marquee:not(.alt)"]],
-  ["stages","Stages",["#s-stages"]],
-  ["competences","Compétences",["#s-competences",".marquee.alt"]],
-  ["formation","Formation",["#s-formation"]],
-  ["engagements","Engagements",["#s-engagements"]],
-  ["cv","CV",["#cv"]],
-  ["contact","Contact",["#s-contact"]]
- ].map(([id,label,q])=>({id,label,els:q.map($).filter(Boolean)}));
- if(V.some(v=>!v.els.length))return;
- document.body.classList.add("pages");
- V.forEach((v,i)=>{
-  const prev=V[i-1],next=V[i+1],n=document.createElement("nav");
-  n.className="pnav";n.setAttribute("aria-label","Rubrique précédente et suivante");
-  n.innerHTML=(prev?`<a class="pv" href="#${prev.id}"><small>Précédent</small>${prev.label}</a>`:"")+(next?`<a class="nx" href="#${next.id}"><small>Suivant</small>${next.label}</a>`:"");
-  v.els[v.els.length-1].after(n);v.els.push(n);
-  v.els.forEach(e=>{e.classList.add("view");e.dataset.view=v.id});
- });
- const links=[...document.querySelectorAll(".topbar nav a")];
- const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
- let cur=null;
- const show=(v,target)=>{
-  const swap=()=>{
-   V.forEach(x=>x.els.forEach(e=>e.hidden=x!==v));
-   document.body.dataset.view=v.id;
-   links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+v.id));
-   if(target)target.scrollIntoView();else scrollTo(0,0);
-   dispatchEvent(new Event("resize"));
-   if(window.ScrollTrigger)ScrollTrigger.refresh();
-  };
-  if(cur===v){if(target)target.scrollIntoView({behavior:calm?"auto":"smooth"});else scrollTo({top:0,behavior:calm?"auto":"smooth"});return}
-  const first=!cur;cur=v;
-  if(first||calm)return swap();
-  if(document.startViewTransition)document.startViewTransition(swap);
-  else{swap();v.els.forEach(e=>{e.classList.remove("vt-in");void e.offsetWidth;e.classList.add("vt-in")})}
- };
- const route=()=>{
-  const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const box=t&&t.closest(".view");
-  const v=(box&&V.find(x=>x.id===box.dataset.view))||V[0];
-  const top=!t||t.id===v.id||v.els.includes(t);
-  show(v,top?null:t);
- };
- addEventListener("hashchange",route);
- // un clic sur l'onglet déjà ouvert remonte en haut de la rubrique
- document.addEventListener("click",e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(a&&a.getAttribute("href")===location.hash){e.preventDefault();route()}
- });
- route();
- addEventListener("load",()=>{dispatchEvent(new Event("resize"));if(window.ScrollTrigger)ScrollTrigger.refresh()});
+ const toc=document.querySelector(".toc"),links=[...toc.querySelectorAll("a")];
+ const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ new IntersectionObserver(([e])=>toc.classList.toggle("on",!e.isIntersecting),{threshold:.15}).observe(secs[0]);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach((a,i)=>a.classList.toggle("cur",secs[i]===e.target))}),{rootMargin:"-45% 0px -50% 0px"});
+ secs.forEach(x=>x&&io.observe(x));
 })();
 </script>
 </body>

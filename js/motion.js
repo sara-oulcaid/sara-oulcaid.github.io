@@ -73,7 +73,7 @@
     const track = $(".track", m);
     const loop = i % 2
       ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 26, ease: "none", repeat: -1 })
-      : gsap.to(track, { xPercent: -50, duration: 22, ease: "none", repeat: -1 });
+      : gsap.to(track, { xPercent: -50, duration: Math.max(22, track.scrollWidth / 2 / 120), ease: "none", repeat: -1 });
     // le bandeau accélère quand on défile vite, puis revient doucement à sa vitesse
     let boost = 1;
     ScrollTrigger.create({ trigger: m, start: "top bottom", end: "bottom top",

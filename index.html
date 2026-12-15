@@ -500,6 +500,32 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.mrv{opacity:1;transform:none}#s-formation .cols::after{transform:none}}
 </style>
+<style>
+/* téléphone : version adoucie, moins de poids visuel */
+@media (max-width:760px){
+ .part,#accueil .stage{--grid:rgba(0,0,0,.02)!important}
+ #s-projets .grid>.p,#s-stages .st,#s-engagements .story,#s-competences .sk{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.045);box-shadow:none}
+ #accueil .stat{background:transparent;border-color:rgba(0,0,0,.07)}
+ #accueil .stat strong{font-size:26px!important}
+ .part h2{font-size:28px!important}
+ .marquee.alt{display:none}
+ .marquee{transform:none!important;padding:12px 0!important;border:0!important;background:transparent!important}
+ .marquee .track{font-size:20px!important;font-weight:600!important;color:#8A827D!important}
+ .marquee .track i{width:6px!important;height:6px!important;opacity:.7}
+ .marquee .track,.marquee .track span{gap:18px!important}
+ #s-stages .art .snap img{height:110px}
+ #s-stages .art .snap{box-shadow:none!important}
+ #s-engagements .pile{height:210px!important}
+ #s-competences .sk svg{width:64px!important;height:56px!important}
+ #s-competences .sk ul{font-size:13px}
+ .part .mfold{border:0!important;background:rgba(0,0,0,.045)!important;font-size:13.5px;padding:8px 14px!important}
+ .totop{width:40px;height:40px;background:rgba(43,37,35,.78);box-shadow:none}
+ .topbar{box-shadow:none}
+ .mrv{transform:translateY(18px)}
+ #s-formation .cols>.fold>.labels,#s-formation .cols>.fold>.labels~*{display:none!important}
+ #s-formation .fsnap{width:64%!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#projets">Aller au contenu</a>
@@ -1198,6 +1224,10 @@ f.addEventListener("submit", async e => {
  document.querySelectorAll("#s-stages .st").forEach(st=>{
   const ul=st.querySelector(".steps");
   if(ul&&ul.children.length>1)fold(st,ul,"Voir les détails","Réduire");
+ });
+ document.querySelectorAll("#s-formation .cols>div").forEach(col=>{
+  const lab=col.querySelector(":scope>.labels");
+  if(lab&&lab.previousElementSibling)fold(col,lab.previousElementSibling,"Lire la suite","Réduire");
  });
  document.querySelectorAll("#s-engagements .story").forEach(story=>{
   const txt=story.querySelector(".txt");

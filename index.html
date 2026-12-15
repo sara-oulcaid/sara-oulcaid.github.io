@@ -431,7 +431,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </style>
 <style>
 /* téléphone : cartes, frise, menu flottant (la version ordinateur ne lit pas ces règles) */
-.mfold,.totop{display:none}
+.totop{display:none}
+/* textes repliés : « Voir les détails » / « Lire la suite », sur ordinateur comme sur téléphone */
+#s-stages .st.fold .steps li:nth-child(n+2){display:none}
+#s-engagements .story.fold .txt h3~p~p{display:none}
+#s-formation .cols>.fold>.labels,#s-formation .cols>.fold>.labels~*{display:none!important}
+.part .mfold{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0!important;padding:8px 15px!important;border-radius:999px;border:0!important;background:rgba(0,0,0,.05)!important;color:#2B2523;font:500 14px IS,system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.part .mfold:hover{background:rgba(0,0,0,.09)!important}
+.mfold::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.mfold[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.mfold:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
+#s-formation .flink{margin:12px 0 0!important}
+#s-formation .flink a{margin-top:0!important}
 @media (max-width:760px){
  /* barre flottante en pilule */
  .topbar{left:10px;right:10px;top:max(10px,env(safe-area-inset-top));padding:6px 6px 6px 8px;border-radius:999px;border:1px solid rgba(0,0,0,.07);
@@ -1204,8 +1215,6 @@ f.addEventListener("submit", async e => {
 <button class="totop" type="button" aria-label="Revenir en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 (()=>{
- // version téléphone uniquement
- if(!matchMedia("(max-width:760px)").matches)return;
  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const refresh=()=>window.ScrollTrigger&&ScrollTrigger.refresh();
 
@@ -1227,12 +1236,20 @@ f.addEventListener("submit", async e => {
  });
  document.querySelectorAll("#s-formation .cols>div").forEach(col=>{
   const lab=col.querySelector(":scope>.labels");
-  if(lab&&lab.previousElementSibling)fold(col,lab.previousElementSibling,"Lire la suite","Réduire");
+  if(!lab||!lab.previousElementSibling)return;
+  let anchor=lab.previousElementSibling;
+  // le lien (programme ou TIPE) reste visible, juste au-dessus du bouton
+  const link=col.querySelector("a.prog,a.tipe-link");
+  if(link){const w=document.createElement("p");w.className="flink";anchor.after(w);w.append(link);anchor=w}
+  fold(col,anchor,"Lire la suite","Réduire");
  });
  document.querySelectorAll("#s-engagements .story").forEach(story=>{
   const txt=story.querySelector(".txt");
   if(txt&&txt.querySelectorAll("h3~p").length>1)fold(story,txt.lastElementChild,"Lire la suite","Réduire");
  });
+
+ // la suite : version téléphone uniquement
+ if(!matchMedia("(max-width:760px)").matches)return;
 
  // bouton retour en haut
  const top=document.querySelector(".totop"),hero=document.getElementById("accueil");

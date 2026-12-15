@@ -543,18 +543,52 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 </style>
 <style>
-/* repères de lecture : sommaire latéral sur grand écran, ancres sous la barre fixe */
-#accueil,.part section[id]{scroll-margin-top:64px}
-.toc{position:fixed;right:22px;top:50%;z-index:40;display:flex;flex-direction:column;gap:6px;transform:translate(16px,-50%);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
-.toc.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
-.toc a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 0;color:#2B2523;text-decoration:none;font:500 13px IS,system-ui,sans-serif}
-.toc a span{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:rgba(247,246,243,.95);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.toc a i{width:8px;height:8px;border-radius:50%;background:rgba(43,37,35,.22);transition:background .2s,transform .2s}
-.toc a:hover span,.toc a:focus-visible span,.toc a.cur span{opacity:1;transform:none}
-.toc a.cur i{background:#2B2523;transform:scale(1.35)}
-.toc a:focus-visible{outline:none}.toc a:focus-visible i{outline:2px solid #2B2523;outline-offset:3px}
-@media (max-width:1099px){.toc{display:none}}
-@media (prefers-reduced-motion:reduce){.toc,.toc a span,.toc a i{transition:none}}
+/* le site en pages, comme un site à onglets : le menu ouvre une rubrique à la fois */
+#accueil,.part section[id]{scroll-margin-top:70px}
+body.pages .view[hidden]{display:none!important}
+body.pages .topbar{transform:none!important}
+body.pages #accueil{padding-top:56px}
+body.pages #accueil .nav a:not(.pill){display:none}
+body.pages:not([data-view="accueil"]) .view:first-child,body.pages .view.top{padding-top:64px}
+body.pages .topbar nav a.cur{border-bottom-color:currentColor}
+.vt-in{animation:vtIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
+/* accueil : les rubriques en cartes */
+#s-explore .w{max-width:1200px;margin:0 auto;padding:56px 32px 24px}
+#s-explore h2{font:700 clamp(28px,3.4vw,40px)/1.1 IS;letter-spacing:-.02em;margin:0 0 8px}
+#s-explore .lead{color:#7A736F;margin:0 0 28px;max-width:60ch}
+.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.xcard{display:flex;flex-direction:column;min-width:0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06);color:#2B2523;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s}
+.xcard:hover{transform:translateY(-4px);background:#fff;box-shadow:0 24px 40px -28px rgba(43,37,35,.5)}
+.xcard:focus-visible{outline:2px solid #2B2523;outline-offset:3px}
+.xcard figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#E3E1DD}
+.xcard figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.xcard:hover figure img{transform:scale(1.04)}
+.xcard div{padding:16px 18px 18px}
+.xcard small{display:block;font:500 12.5px IS;color:#8A827D;margin-bottom:4px}
+.xcard b{display:block;font:700 20px/1.2 IS}
+.xcard p{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:#5E5753}
+.xcard .go{display:inline-block;margin-top:12px;font:500 14px IS;border-bottom:1.5px solid currentColor}
+.xcard .chips{aspect-ratio:16/10;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;background:#E8E6E2}
+.xcard .chips span{display:grid;place-items:center;text-align:center;border-radius:12px;font:600 14px/1.2 IS;color:#fff;padding:6px}
+/* bas de rubrique : appel au contact */
+.xcta{max-width:1200px;margin:24px auto 56px;padding:0 32px}
+.xcta div{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 26px;border-radius:20px;background:#2B2523;color:#F7F6F3}
+.xcta b{font:700 19px/1.3 IS}
+.xcta span{display:flex;gap:10px;flex-wrap:wrap}
+.xcta a{padding:10px 18px;border-radius:999px;font:500 14.5px IS;text-decoration:none;background:#F7F6F3;color:#2B2523}
+.xcta a.ln{background:transparent;color:#F7F6F3;border:1px solid rgba(255,255,255,.35)}
+@media (max-width:900px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+ #s-explore .w{padding:36px 16px 16px}.xgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .xcard{flex-direction:row;align-items:stretch}.xcard figure,.xcard .chips{aspect-ratio:auto;width:38%;flex:none}
+ .xcard .chips{grid-template-columns:1fr;padding:8px;gap:5px}.xcard .chips span{font-size:11px;border-radius:8px;padding:3px}
+ .xcard div{padding:12px 14px}.xcard b{font-size:17px}.xcard p{font-size:13.5px}.xcard .go{display:none}
+ .xcta{padding:0 16px;margin:16px auto 40px}.xcta div{padding:18px}
+ body.pages #accueil{padding-top:62px}
+ body.pages .view.top:not(#accueil){padding-top:78px}
+}
+@media (prefers-reduced-motion:reduce){.vt-in{animation:none}.xcard,.xcard figure img{transition:none}}
 </style>
 </head>
 <body>
@@ -601,6 +635,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  </footer>
 </div>
 </div>
+<div id="s-explore" class="part"><section class="w" aria-labelledby="xt">
+ <h2 id="xt">Découvrir mon parcours</h2>
+ <p class="lead">Chaque rubrique s'ouvre dans sa propre page.</p>
+ <div class="xgrid">
+  <a class="xcard" href="#projets"><figure><img loading="lazy" src="img/p_bimo_pbi.png" alt=""></figure><div><small>Projets</small><b>Ce que j'ai construit</b><p>Études de marché, data et outils, du terrain jusqu'au tableau de bord.</p><span class="go">Voir les projets</span></div></a>
+  <a class="xcard" href="#stages"><figure><img loading="lazy" src="img/mafoder_zone.jpg" alt=""></figure><div><small>Stages</small><b>Deux terrains, deux missions</b><p>Une fonderie, puis le reporting d'un grand opérateur de services.</p><span class="go">Voir les stages</span></div></a>
+  <a class="xcard" href="#competences"><span class="chips" aria-hidden="true"><span style="background:#4E9A7A">Industrie</span><span style="background:#6E8FD0">Business</span><span style="background:#8B7BC4">Data</span><span style="background:#C9935A">Outils</span></span><div><small>Compétences</small><b>Industrie, business et data</b><p>Ce que j'ai appris et mis en pratique.</p><span class="go">Voir les compétences</span></div></a>
+  <a class="xcard" href="#formation"><figure><img loading="lazy" src="img/errazi.jpg" alt=""></figure><div><small>Formation</small><b>De la prépa à l'école d'ingénieurs</b><p>Classes préparatoires PSI, puis Génie Industriel à l'ESITH.</p><span class="go">Voir la formation</span></div></a>
+  <a class="xcard" href="#engagements"><figure><img loading="lazy" src="img/alphabet.jpg" alt="" style="object-position:70% 40%"></figure><div><small>Engagements</small><b>Hors des écrans</b><p>Caravanes humanitaires, Comité Sportif, projets citoyens.</p><span class="go">Voir les engagements</span></div></a>
+  <a class="xcard" href="#cv"><figure><img loading="lazy" src="cv/CV_Sara_Oulcaid.jpg" alt="" style="object-position:top"></figure><div><small>CV</small><b>Mon CV en une page</b><p>À consulter en ligne ou à télécharger.</p><span class="go">Voir le CV</span></div></a>
+ </div>
+</section></div>
 <div id="s-projets" class="part">
 <section class="w" id="projets">
  <h2>Projets</h2>
@@ -1292,16 +1338,59 @@ f.addEventListener("submit", async e => {
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/motion.js"></script>
-<nav class="toc" aria-label="Sommaire">
- <a href="#accueil"><span>Accueil</span><i></i></a><a href="#projets"><span>Projets</span><i></i></a><a href="#stages"><span>Stages</span><i></i></a><a href="#competences"><span>Compétences</span><i></i></a><a href="#formation"><span>Formation</span><i></i></a><a href="#engagements"><span>Engagements</span><i></i></a><a href="#cv"><span>CV</span><i></i></a><a href="#contact"><span>Contact</span><i></i></a>
-</nav>
 <script>
 (()=>{
- const toc=document.querySelector(".toc"),links=[...toc.querySelectorAll("a")];
- const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
- new IntersectionObserver(([e])=>toc.classList.toggle("on",!e.isIntersecting),{threshold:.15}).observe(secs[0]);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach((a,i)=>a.classList.toggle("cur",secs[i]===e.target))}),{rootMargin:"-45% 0px -50% 0px"});
- secs.forEach(x=>x&&io.observe(x));
+ // une rubrique par page : le menu ouvre la rubrique, sans tout dérouler
+ const $=q=>document.querySelector(q);
+ const V=[
+  ["accueil",["#accueil","#s-explore"]],
+  ["projets",["#s-projets",".marquee:not(.alt)"]],
+  ["stages",["#s-stages"]],
+  ["competences",["#s-competences",".marquee.alt"]],
+  ["formation",["#s-formation"]],
+  ["engagements",["#s-engagements"]],
+  ["cv",["#cv"]],
+  ["contact",["#s-contact"]]
+ ].map(([id,q])=>({id,els:q.map($).filter(Boolean)}));
+ if(V.some(v=>!v.els.length))return;
+ document.body.classList.add("pages");
+ V.forEach(v=>{
+  if(v.id!=="contact"&&v.id!=="accueil"){
+   const c=document.createElement("div");c.className="xcta";
+   c.innerHTML='<div><b>Un sujet de PFE à me proposer ?</b><span><a href="#contact">Me contacter</a><a class="ln" href="cv/CV_Sara_Oulcaid.pdf" target="_blank" rel="noopener">Télécharger le CV</a></span></div>';
+   v.els[v.els.length-1].after(c);v.els.push(c);
+  }
+  v.els.forEach(e=>{e.classList.add("view");e.dataset.view=v.id});
+  v.els[0].classList.add("top");
+ });
+ const links=[...document.querySelectorAll(".topbar nav a")];
+ let cur=null;
+ const show=(v,target)=>{
+  if(cur!==v){
+   const first=!cur;cur=v;
+   V.forEach(x=>x.els.forEach(e=>e.hidden=x!==v));
+   document.body.dataset.view=v.id;
+   links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+v.id));
+   if(!first&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    v.els.forEach(e=>{e.classList.remove("vt-in");void e.offsetWidth;e.classList.add("vt-in")});
+   dispatchEvent(new Event("resize"));
+   if(window.ScrollTrigger)ScrollTrigger.refresh();
+  }
+  if(target)target.scrollIntoView();else scrollTo(0,0);
+ };
+ const route=()=>{
+  const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const box=t&&t.closest(".view");
+  const v=(box&&V.find(x=>x.id===box.dataset.view))||V[0];
+  show(v,!t||t.id===v.id||box===v.els[0]&&t.matches("section.w")?null:t);
+ };
+ addEventListener("hashchange",route);
+ document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a&&a.getAttribute("href")===location.hash){e.preventDefault();route()}
+ });
+ route();
+ addEventListener("load",()=>{dispatchEvent(new Event("resize"));if(window.ScrollTrigger)ScrollTrigger.refresh()});
 })();
 </script>
 </body>
